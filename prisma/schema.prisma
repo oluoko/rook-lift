@@ -1,0 +1,128 @@
+generator client {
+    provider = "prisma-client"
+    url = env("DATABASE_URL")
+    output = "../lib/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum UserRole {
+    USER
+    ADMIN
+    SUPERADMIN
+}
+
+enum Status {
+    active
+    inactive
+    draft
+}
+
+
+model User {
+    id        String   @id @default(uuid())
+    createdAt DateTime
+    updatedAt DateTime
+
+    name          String
+    email         String    @unique
+    emailVerified Boolean
+    image         String?
+    phoneNumber   String?
+    role          UserRole  @default(USER)
+    banned        Boolean?
+    banReason     String?
+    banExpires    DateTime?
+
+    testimonial Testimonial?
+
+    sessions Session[]
+    accounts Account[]
+
+    @@map("users")
+}
+
+model Testimonial {
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    authorName  String
+    authorTitle String? @default("Rook Lift patron")
+    content     String
+    authorImage String?
+    rating      Int?    @default(0)
+    status      Status? @default(draft)
+    town        String?
+    socials     Json    @default("[]")
+
+    userId String @unique
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("testimonials")
+}
+
+
+model Session {
+    id        String   @id @default(uuid())
+    createdAt DateTime
+    updatedAt DateTime
+
+    expiresAt      DateTime
+    token          String   @unique
+    ipAddress      String?
+    userAgent      String?
+    impersonatedBy String?
+
+    userId String
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("sessions")
+}
+
+model Account {
+    id        String   @id @default(uuid())
+    createdAt DateTime
+    updatedAt DateTime
+
+    accountId             String
+    providerId            String
+    accessToken           String?
+    refreshToken          String?
+    idToken               String?
+    accessTokenExpiresAt  DateTime?
+    refreshTokenExpiresAt DateTime?
+    scope                 String?
+    password              String?
+
+    userId String
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("accounts")
+}
+
+model Verification {
+    id        String    @id @default(uuid())
+    createdAt DateTime?
+    updatedAt DateTime?
+
+    identifier String  @unique
+    value      String
+    expiresAt  DateTime
+
+    @@map("verifications")
+}
+
+model DBConstants {
+    id        String   @id @default(uuid())
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    key   String  @unique
+    value String
+    description String?
+
+    @@map("db_constants")
+}

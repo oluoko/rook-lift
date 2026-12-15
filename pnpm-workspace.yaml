@@ -1,3 +1,18 @@
 allowBuilds:
+  '@prisma/engines': false
+  esbuild: true
+  msgpackr-extract: true
+  prisma: false
   sharp: false
   unrs-resolver: false
+  workerd: true
+fetchTimeout: 600000
+fetchRetries: 8
+fetchRetryMintimeout: 20000
+fetchRetryMaxtimeout: 120000
+networkConcurrency: 4
+permissions:
+  '@tanstack/react-table':
+    skills: false
+  prisma:
+    skills: false

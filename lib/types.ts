@@ -87,3 +87,11 @@ export interface MovesProps {
   square?: SquareCoords;
   promotsTo?: PromotionOptions;
 }
+
+export const UserRole = {
+  USER: "USER",
+  ADMIN: "ADMIN",
+  SUPERADMIN: "SUPERADMIN",
+} as const;
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole];

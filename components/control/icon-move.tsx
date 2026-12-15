@@ -3,7 +3,6 @@ import {
   FaChessKing,
   FaChessKnight,
   FaChessQueen,
-  FaChessRook,
 } from "react-icons/fa";
 
 import { TbChessRookFilled } from "react-icons/tb";
