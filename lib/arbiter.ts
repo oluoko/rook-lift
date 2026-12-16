@@ -148,27 +148,21 @@ const arbiter = {
   }): CastlingDirections {
     const color = this.getPlayerColor({ piece });
     const direction = castlingDirection[color];
+    const homeRank = color === "w" ? 0 : 7;
 
     if (piece.endsWith("k")) return "none";
+    if (rank !== homeRank) return direction;
 
-    if (file === 0 && rank === 0) {
+    if (file === 0) {
       if (direction === "both") return "king-side";
       if (direction === "queen-side") return "none";
     }
-    if (file === 7 && rank === 0) {
-      if (direction === "both") return "queen-side";
-      if (direction === "king-side") return "none";
-    }
-    if (file === 0 && rank === 7) {
-      if (direction === "both") return "king-side";
-      if (direction === "queen-side") return "none";
-    }
-    if (file === 7 && rank === 7) {
+    if (file === 7) {
       if (direction === "both") return "queen-side";
       if (direction === "king-side") return "none";
     }
 
-    return "both";
+    return direction;
   },
 
   isPlayerInCheck({

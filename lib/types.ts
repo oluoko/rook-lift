@@ -15,34 +15,27 @@ export type Piece =
   | "bk";
 
 export type Square = Piece | " ";
-
 export type Position = Square[][];
-
 export type CandidateMoves = string[];
-
 export type CastlingDirections = "both" | "king-side" | "queen-side" | "none";
-
 export type AllCastlingDirections = {
   w: CastlingDirections;
   b: CastlingDirections;
 };
-
-export type SquareCoords = {
-  rank: number;
-  file: number;
-};
+export type SquareCoords = { rank: number; file: number };
+export type Turn = "w" | "b";
 
 export type GameStatus =
   | "ongoing"
   | "promoting"
   | "stalemate"
   | "insufficient"
+  | "repetition"
+  | "fifty-moves"
   | "white-wins"
   | "black-wins"
   | "white-resigns"
   | "black-resigns";
-
-export type Turn = "w" | "b";
 
 export type GameState = {
   position: Position[];
@@ -52,6 +45,14 @@ export type GameState = {
   status: GameStatus;
   promotion: { from: SquareCoords; to: SquareCoords } | null;
   castlingDirections: AllCastlingDirections;
+  castlingHistory: AllCastlingDirections[];
+};
+
+export type MovePayload = {
+  newPosition: Position;
+  notation: string;
+  castlingDirections: AllCastlingDirections;
+  status: GameStatus;
 };
 
 type Action<T extends string, P = undefined> = P extends undefined
@@ -59,18 +60,10 @@ type Action<T extends string, P = undefined> = P extends undefined
   : { type: T; payload: P };
 
 export type GameAction =
-  | Action<"NEW_MOVE", { newPosition: Position; newMoveNotation: string }>
-  | Action<"CAN_CASTLE", CastlingDirections>
+  | Action<"MOVE", MovePayload>
   | Action<"GENERATE_CANDIDATE_MOVES", CandidateMoves>
   | Action<"CLEAR_CANDIDATE_MOVES">
   | Action<"PROMOTION_OPEN", { from: SquareCoords; to: SquareCoords }>
-  | Action<
-      "PROMOTION_COMPLETE",
-      { newPosition: Position; newMoveNotation: string }
-    >
-  | Action<"STALEMATE">
-  | Action<"INSUFFICIENT_MATERIAL">
-  | Action<"CHECKMATE", Turn | "none">
   | Action<"RESIGN", Turn>
   | Action<"NEW_GAME", GameState>
   | Action<"TAKE_BACK">;

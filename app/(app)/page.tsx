@@ -1,5 +1,6 @@
 import Board from "@/components/board";
 import Control from "@/components/control";
+import EngineSettings from "@/components/control/engine-settings";
 import MovesList from "@/components/control/moves-list";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,7 @@ export default function Home() {
       >
         <Board />
         <Control>
+          <EngineSettings />
           <MovesList />
         </Control>
       </div>

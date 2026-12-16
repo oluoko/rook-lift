@@ -1,63 +1,60 @@
 "use client";
 
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { useState } from "react";
-import { getCharacter } from "@/lib/utils";
-import Square from "@/components/board/bits/square";
-import Pieces from "@/components/board/bits/pieces";
-import { Button } from "@/components/ui/button";
 import { ArrowDownUp, Flag, Undo } from "lucide-react";
-import { GameAction, GameState } from "@/lib/types";
-import { useBoardContext } from "@/context/board-context";
-import Popup from "@/components/popup";
-import arbiter from "@/lib/arbiter";
-import { getKingPosition } from "@/actions/get-moves";
 import { resign, takeBack } from "@/actions/game";
+import { getKingPosition } from "@/actions/get-moves";
+import Pieces from "@/components/board/bits/pieces";
+import Square from "@/components/board/bits/square";
+import Popup from "@/components/popup";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Button } from "@/components/ui/button";
+import { useBoardContext } from "@/context/board-context";
+import { useEngineStore } from "@/hooks/use-engine-store";
+import arbiter from "@/lib/arbiter";
+import type { GameAction, GameState } from "@/lib/types";
+import { getCharacter } from "@/lib/utils";
+
+const ASCENDING = [1, 2, 3, 4, 5, 6, 7, 8];
+const DESCENDING = [...ASCENDING].reverse();
 
 export default function Board() {
-  const [flipped, setFlipped] = useState(false);
-
-  const ranks = flipped
-    ? Array.from({ length: 8 }, (_, i) => i + 1)
-    : Array.from({ length: 8 }, (_, i) => 8 - i);
-  const files = flipped
-    ? Array.from({ length: 8 }, (_, i) => 8 - i)
-    : Array.from({ length: 8 }, (_, i) => i + 1);
+  const [manualFlip, setManualFlip] = useState(false);
+  const { enabled, playerColor } = useEngineStore();
+  const flipped = manualFlip !== (enabled && playerColor === "b");
+  const ranks = flipped ? ASCENDING : DESCENDING;
+  const files = flipped ? DESCENDING : ASCENDING;
 
   const { boardState, dispatch } = useBoardContext() as {
     boardState: GameState;
     dispatch: (action: GameAction) => void;
   };
+  const { turn, status, candidateMoves } = boardState;
   const position = boardState.position[boardState.position.length - 1];
 
-  const isChecked = (() => {
-    const isInCheck = arbiter.isPlayerInCheck({
-      positionAfterMove: position,
-      player: boardState.turn,
-    });
-
-    if (isInCheck)
-      return getKingPosition({ position, player: boardState.turn });
-
-    return null;
-  })();
-
-  const isDarkSquare = (rank: number, file: number): boolean => {
-    return (rank + file) % 2 === 0;
-  };
+  const checked = arbiter.isPlayerInCheck({
+    positionAfterMove: position,
+    player: turn,
+  })
+    ? getKingPosition({ position, player: turn })
+    : undefined;
 
   const getClassName = (i: number, j: number) => {
     let className = "square";
 
-    if (boardState.candidateMoves?.find((n) => n === `${i},${j}`)) {
+    if (candidateMoves.includes(`${i},${j}`)) {
       className += position[i][j] !== " " ? " attacking" : " highlight";
     }
-
-    if (isChecked && isChecked[0] === i && isChecked[1] === j) {
+    if (checked && checked[0] === i && checked[1] === j) {
       className += " checked";
     }
 
     return className;
+  };
+
+  const undo = () => {
+    dispatch(takeBack());
+    if (enabled && turn === playerColor) dispatch(takeBack());
   };
 
   return (
@@ -69,14 +66,10 @@ export default function Board() {
               files.map((file) => (
                 <Square
                   key={`${file}-${rank}`}
-                  isDark={isDarkSquare(rank, file)}
+                  isDark={(rank + file) % 2 === 0}
                   rankLabel={file === files[0] ? rank : undefined}
                   className={getClassName(rank - 1, file - 1)}
-                  fileLabel={
-                    rank === ranks[ranks.length - 1]
-                      ? getCharacter(file)
-                      : undefined
-                  }
+                  fileLabel={rank === ranks[7] ? getCharacter(file) : undefined}
                 />
               )),
             )}
@@ -88,21 +81,22 @@ export default function Board() {
       </div>
 
       <div className="flex flex-row xl:flex-col gap-2 items-center justify-center xl:justify-end">
-        <Button variant="outline" onClick={() => setFlipped((f) => !f)}>
+        <Button
+          variant="outline"
+          aria-label="Flip board"
+          onClick={() => setManualFlip((f) => !f)}
+        >
           <ArrowDownUp />
         </Button>
-
         <Button
           variant="destructive"
-          onClick={() => dispatch(resign(boardState.turn))}
+          aria-label="Resign"
+          disabled={status !== "ongoing"}
+          onClick={() => dispatch(resign(enabled ? playerColor : turn))}
         >
           <Flag />
         </Button>
-        <Button
-          onClick={() => {
-            dispatch(takeBack());
-          }}
-        >
+        <Button aria-label="Take back" onClick={undo}>
           <Undo />
         </Button>
       </div>

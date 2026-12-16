@@ -193,8 +193,9 @@ export const getPawnMoves = ({
       const jumpedFromStart =
         previousPosition?.[playerStartRank]?.[neighborFile] === `${player}p`;
       const wasEmptyBefore = previousPosition?.[rank]?.[neighborFile] === " ";
+      const leftStart = position[playerStartRank]?.[neighborFile] === " ";
 
-      if (jumpedFromStart && wasEmptyBefore) {
+      if (jumpedFromStart && wasEmptyBefore && leftStart) {
         moves.push(`${rank + dir},${neighborFile}`);
       }
     });
