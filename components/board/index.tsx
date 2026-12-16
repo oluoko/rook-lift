@@ -12,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { useBoardContext } from "@/context/board-context";
 import { useEngineStore } from "@/hooks/use-engine-store";
 import arbiter from "@/lib/arbiter";
-import type { GameAction, GameState } from "@/lib/types";
-import { getCharacter } from "@/lib/utils";
+import type { GameAction, GameState, Turn } from "@/lib/types";
+import { cn, getCharacter } from "@/lib/utils";
+import { useViewedPosition } from "@/hooks/ use-view";
 
 const ASCENDING = [1, 2, 3, 4, 5, 6, 7, 8];
 const DESCENDING = [...ASCENDING].reverse();
@@ -30,19 +31,20 @@ export default function Board() {
     dispatch: (action: GameAction) => void;
   };
   const { turn, status, candidateMoves } = boardState;
-  const position = boardState.position[boardState.position.length - 1];
+  const { position, ply, isLive } = useViewedPosition();
+  const viewedTurn: Turn = ply % 2 === 0 ? "w" : "b";
 
   const checked = arbiter.isPlayerInCheck({
     positionAfterMove: position,
-    player: turn,
+    player: viewedTurn,
   })
-    ? getKingPosition({ position, player: turn })
+    ? getKingPosition({ position, player: viewedTurn })
     : undefined;
 
   const getClassName = (i: number, j: number) => {
     let className = "square";
 
-    if (candidateMoves.includes(`${i},${j}`)) {
+    if (isLive && candidateMoves.includes(`${i},${j}`)) {
       className += position[i][j] !== " " ? " attacking" : " highlight";
     }
     if (checked && checked[0] === i && checked[1] === j) {
@@ -53,8 +55,9 @@ export default function Board() {
   };
 
   const undo = () => {
+    const isPromoting = status === "promoting";
     dispatch(takeBack());
-    if (enabled && turn === playerColor) dispatch(takeBack());
+    if (!isPromoting && enabled && turn === playerColor) dispatch(takeBack());
   };
 
   return (
@@ -75,7 +78,9 @@ export default function Board() {
             )}
           </div>
 
-          <Pieces flipped={flipped} />
+          <div className={cn("contents", !isLive && "pointer-events-none")}>
+            <Pieces flipped={flipped} />
+          </div>
           <Popup />
         </AspectRatio>
       </div>
@@ -96,7 +101,7 @@ export default function Board() {
         >
           <Flag />
         </Button>
-        <Button aria-label="Take back" onClick={undo}>
+        <Button aria-label="Take back" disabled={!isLive} onClick={undo}>
           <Undo />
         </Button>
       </div>

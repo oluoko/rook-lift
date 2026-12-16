@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  Game: 'Game',
   Testimonial: 'Testimonial',
   Session: 'Session',
   Account: 'Account',
@@ -91,6 +92,20 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const GameScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  white: 'white',
+  black: 'black',
+  result: 'result',
+  pgn: 'pgn',
+  userId: 'userId'
+} as const
+
+export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
 
 
 export const TestimonialScalarFieldEnum = {

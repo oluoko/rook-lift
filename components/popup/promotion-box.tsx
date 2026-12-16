@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LIGHT, DARK } from "@/components/board/bits/square";
 import { PromotionOptions, Turn } from "@/lib/types";
@@ -5,11 +6,16 @@ import { PromotionOptions, Turn } from "@/lib/types";
 interface PromotionBoxProps {
   color: Turn;
   onSelect: (piece: PromotionOptions) => void;
+  onCancel: () => void;
 }
 
 export const promotionOptions = ["q", "r", "b", "n"] as const;
 
-export default function PromotionBox({ color, onSelect }: PromotionBoxProps) {
+export default function PromotionBox({
+  color,
+  onSelect,
+  onCancel,
+}: PromotionBoxProps) {
   return (
     <div
       className="flex rounded-md overflow-hidden shadow-xl border"
@@ -35,6 +41,14 @@ export default function PromotionBox({ color, onSelect }: PromotionBoxProps) {
           />
         </button>
       ))}
+      <button
+        type="button"
+        aria-label="Cancel promotion"
+        onClick={onCancel}
+        className="flex w-10 md:w-12 items-center justify-center bg-background hover:bg-muted cursor-pointer"
+      >
+        <X className="size-5" />
+      </button>
     </div>
   );
 }

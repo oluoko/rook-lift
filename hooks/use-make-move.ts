@@ -36,7 +36,8 @@ export function useMakeMove() {
     const newPosition = arbiter.performMove({
       position,
       piece,
-      ...from,
+      rank: from.rank,
+      file: from.file,
       square,
     });
 

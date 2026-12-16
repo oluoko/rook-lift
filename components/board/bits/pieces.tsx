@@ -8,6 +8,7 @@ import { useMakeMove } from "@/hooks/use-make-move";
 import arbiter from "@/lib/arbiter";
 import type { GameAction, GameState, Piece, SquareCoords } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useViewedPosition } from "@/hooks/ use-view";
 
 type Selection = SquareCoords & { piece: Piece };
 type DragState = Selection & { x: number; y: number };
@@ -19,8 +20,8 @@ export default function Pieces({ flipped }: { flipped: boolean }) {
     dispatch: (action: GameAction) => void;
   };
   const { turn, castlingDirections, position, candidateMoves } = boardState;
-  const currentPosition = position[position.length - 1];
-  const previousPosition = position[position.length - 2];
+  const { position: currentPosition, ply } = useViewedPosition();
+  const previousPosition = position[ply - 1];
 
   const [drag, setDrag] = useState<DragState | null>(null);
   const [selected, setSelected] = useState<Selection | null>(null);

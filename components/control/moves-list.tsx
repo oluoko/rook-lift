@@ -1,29 +1,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useBoardContext } from "@/context/board-context";
-import { GameState } from "@/lib/types";
-import { cn } from "@/lib/utils";
 import IconMove from "@/components/control/icon-move";
+import { useBoardContext } from "@/context/board-context";
+import type { GameState } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import { useViewedPosition, useViewStore } from "@/hooks/ use-view";
 
 export default function MovesList() {
-  const { boardState } = useBoardContext() as {
-    boardState: GameState;
-  };
-
+  const { boardState } = useBoardContext() as { boardState: GameState };
   const { movesList } = boardState;
+  const { ply } = useViewedPosition();
+  const goTo = useViewStore((state) => state.goTo);
   const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-
-    list.scrollTo({
-      top: list.scrollHeight,
-      left: list.scrollWidth,
+    listRef.current?.querySelector('[aria-current="step"]')?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
       behavior: "smooth",
     });
-  }, [movesList.length]);
+  }, [ply]);
 
   const turns = Array.from(
     { length: Math.ceil(movesList.length / 2) },
@@ -53,21 +50,20 @@ export default function MovesList() {
           </span>
 
           {turn.map((move, side) => {
-            const isLatest = turnIndex * 2 + side === movesList.length - 1;
+            const movePly = turnIndex * 2 + side + 1;
+            const isViewed = movePly === ply;
 
             return (
               <button
                 key={side}
                 type="button"
-                aria-current={isLatest ? "step" : undefined}
+                aria-current={isViewed ? "step" : undefined}
                 className={cn(
                   "flex items-center gap-1 rounded-md px-2 py-1 text-left transition-colors hover:bg-primary/15",
-                  isLatest &&
+                  isViewed &&
                     "bg-primary/25 font-semibold ring-1 ring-primary/60",
                 )}
-                onClick={() => {
-                  console.log("Go back to this position", move);
-                }}
+                onClick={() => goTo(movePly, movesList.length)}
               >
                 <IconMove move={move} />
               </button>
