@@ -1,5 +1,13 @@
 import ContactForm from "@/components/contact-form";
+import { Meta } from "@/components/meta";
 import { env } from "@/env";
+
+export const generateMetadata = () => {
+  return Meta({
+    title: "Contact Us",
+    description: "Get in touch with us.",
+  });
+};
 
 export default function ContactPage() {
   return (

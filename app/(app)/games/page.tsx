@@ -2,6 +2,14 @@ import Link from "next/link";
 import PgnButtons from "@/components/games/pgn-buttons";
 import prisma from "@/lib/db";
 import { getSession } from "@/actions/users";
+import { Meta } from "@/components/meta";
+
+export const generateMetadata = () => {
+  return Meta({
+    title: "My Games",
+    description: "View your saved games.",
+  });
+};
 
 export default async function GamesPage() {
   const session = await getSession();

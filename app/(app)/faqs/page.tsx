@@ -1,3 +1,12 @@
+import { Meta } from "@/components/meta";
+
+export const generateMetadata = () => {
+  return Meta({
+    title: "Frequently Asked Questions",
+    description: "Find answers to common questions about our service.",
+  });
+};
+
 export default function FAQsPage() {
   return (
     <div>
