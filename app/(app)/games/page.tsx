@@ -24,16 +24,7 @@ export default async function GamesPage() {
 
   return (
     <main className="mx-auto w-full max-w-2xl p-4">
-      <div className="flex items-center justify-between gap-2 pb-4">
-        <h1 className="text-xl font-semibold">My games</h1>
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">All games</span>
-          <PgnButtons
-            name="rook-lift-games"
-            pgn={games.map((game) => game.pgn).join("\n\n")}
-          />
-        </div>
-      </div>
+      <h1 className="text-xl font-semibold">My games</h1>
 
       <ul className="divide-y">
         {games.map((game) => (
