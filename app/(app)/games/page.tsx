@@ -5,7 +5,15 @@ import { getSession } from "@/actions/users";
 
 export default async function GamesPage() {
   const session = await getSession();
-  if (!session) return <p className="p-4">Sign in to see your games.</p>;
+  if (!session)
+    return (
+      <p className="p-4">
+        <Link href="/login" className="hover:text-primary hover:underline">
+          Sign in
+        </Link>{" "}
+        to see your games.
+      </p>
+    );
 
   const games = await prisma.game.findMany({
     where: { userId: session.user.id },
