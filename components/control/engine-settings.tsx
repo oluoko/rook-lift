@@ -44,6 +44,7 @@ export default function EngineSettings() {
       {enabled && (
         <Select
           value={level}
+          disabled={started}
           onValueChange={(value) => configure({ level: value as Level })}
         >
           <SelectTrigger className={selectClass} aria-label="Engine level">
