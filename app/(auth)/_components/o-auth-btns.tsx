@@ -11,7 +11,7 @@ import { toast } from "sonner";
 
 const providers = [
   { id: "google", label: "Google", image: GoogleImage },
-  { id: "facebook", label: "Facebook", image: FacebookImage },
+  // { id: "facebook", label: "Facebook", image: FacebookImage },
 ] as const;
 
 type ProviderId = (typeof providers)[number]["id"];

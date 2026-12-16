@@ -77,6 +77,10 @@ export default function RegisterForm() {
     <>
       <h3 className="text-2xl font-semibold">Create a new account</h3>
 
+      <OAuthBtns signUp />
+
+      {/* <CustomSeparator text=" Or " />
+
       <form onSubmit={handleSubmit} className="w-full space-y-4">
         <div className="space-y-2">
           <Input
@@ -125,15 +129,12 @@ export default function RegisterForm() {
             "Create Account"
           )}
         </Button>
-      </form>
+      </form>  */}
 
       <div className="text-sm text-muted-foreground flex gap-1 mt-2">
         <span>Already have an account? </span>
         <CustomLink link="/login" linkText="Login to your account." />
       </div>
-
-      <CustomSeparator text=" Or " />
-      <OAuthBtns signUp />
     </>
   );
 }

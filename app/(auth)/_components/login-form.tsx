@@ -53,7 +53,12 @@ export default function LoginForm() {
   return (
     <>
       <h3 className="text-2xl font-semibold">Login to your account</h3>
-      <form onSubmit={handleSubmit} className="w-full space-y-4">
+
+      <OAuthBtns />
+
+      <CustomSeparator text=" Or " />
+
+      {/* <form onSubmit={handleSubmit} className="w-full space-y-4">
         <div className="space-y-2">
           <Input
             type="email"
@@ -103,17 +108,11 @@ export default function LoginForm() {
         <Button type="submit" className="w-full" disabled={isLoading}>
           {isLoading ? <LoadingDots text="Logging in" /> : "Login To Account"}
         </Button>
-      </form>
+      </form> */}
 
       <div className="text-sm text-muted-foreground flex gap-1 mt-2">
         <span>Don&apos;t have an account? </span>
         <CustomLink link="/register" linkText="Create a new account." />
-      </div>
-
-      <CustomSeparator text=" Or " />
-
-      <div className="flex flex-col gap-4">
-        <OAuthBtns />
       </div>
     </>
   );
