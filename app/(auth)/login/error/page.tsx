@@ -1,4 +1,3 @@
-import BackButton from "@/components/back-button";
 import { Meta } from "@/components/meta";
 
 export const generateMetadata = () => {
@@ -17,7 +16,6 @@ export default async function ErrorPage({ searchParams }: ErrorPageProps) {
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <BackButton url="/login" small />
       <h2 className="text-3xl font-bold">Login Error</h2>
       <p className="text-red-600 dark:text-red-500">
         {error === "account_not_linked"
