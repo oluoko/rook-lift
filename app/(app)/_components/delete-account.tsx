@@ -25,7 +25,7 @@ export default function DeleteAccount({
     try {
       await deleteOwnAccount({ userId });
       toast.success("Your account has been deleted successfully!");
-      router.push("/goodbye");
+      router.push("/");
     } catch (error) {
       toast.error(`Error deleting account: ${error}`);
     } finally {
