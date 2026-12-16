@@ -9,6 +9,7 @@ import {
   sendContactConfirmationEmail,
   sendContactUsEmail,
 } from "@/lib/email/contact";
+import { env } from "@/env";
 
 type ContactFormState = {
   firstName: string;
@@ -148,17 +149,16 @@ export default function ContactForm({ className }: { className?: string }) {
           {isPending ? "Sending..." : "Send message"}
         </Button>
       </form>
-      {process.env.NEXT_PUBLIC_CONTACT_EMAIL && (
-        <p className="mt-4 text-center text-sm text-muted-foreground">
-          Prefer direct email?{" "}
-          <a
-            href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL}`}
-            className="text-primary underline underline-offset-4"
-          >
-            {process.env.NEXT_PUBLIC_CONTACT_EMAIL}
-          </a>
-        </p>
-      )}
+
+      <p className="mt-4 text-center text-sm text-muted-foreground">
+        Prefer direct email?{" "}
+        <a
+          href={`mailto:${env.NEXT_PUBLIC_CONTACT_EMAIL}`}
+          className="text-primary underline underline-offset-4"
+        >
+          {env.NEXT_PUBLIC_CONTACT_EMAIL}
+        </a>
+      </p>
     </div>
   );
 }

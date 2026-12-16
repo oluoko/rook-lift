@@ -18,9 +18,9 @@ export default function AppProviders({ children }: { children: ReactNode }) {
     <BoardContext.Provider value={boardProviderState}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <NextTopLoader
-          color="#CE974E"
+          color="#1e9df1"
           showSpinner={false}
-          shadow="0 0 10px #CE974E"
+          shadow="0 0 10px #1e9df1"
         />
         {children}
       </ThemeProvider>

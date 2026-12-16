@@ -14,7 +14,9 @@ export function AppShell({ children, ...sidebarProps }: AppShellProps) {
       <Sidebar {...sidebarProps} />
       <div className="flex min-w-0 flex-1 flex-col">
         <MobileSidebar {...sidebarProps} />
-        <main className="flex-1 p-4 md:py-3 md:pr-5 md:pl-0">{children}</main>
+        <main className="relative z-0 min-w-0 flex-1 overflow-x-auto p-4 md:py-3 md:pr-5 md:pl-0">
+          {children}
+        </main>
       </div>
     </div>
   );

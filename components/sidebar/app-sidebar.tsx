@@ -70,21 +70,22 @@ export function AppSidebar({ children }: { children: ReactNode }) {
 
   const items: SidebarItem[] = [
     HOME,
-    ...(session ? [PROFILE, RATE_US] : []),
-    FAQS,
+    ...(session ? [RATE_US] : []),
+    // FAQS,
     CONTACT,
     ...(isAdmin ? [ADMIN] : []),
-    ...(!session && !isPending ? [LOGIN] : []),
   ];
 
   const activeId =
-    items.find((item) => isActive(pathname, item.href))?.id ?? "";
+    [...items, PROFILE, LOGIN].find((item) => isActive(pathname, item.href))
+      ?.id ?? "";
 
   return (
     <AppShell
-      logo="♚"
       items={items}
       activeId={activeId}
+      profileItem={PROFILE}
+      loginItem={LOGIN}
       linkComponent={Link}
       isUserLoading={isPending}
       user={

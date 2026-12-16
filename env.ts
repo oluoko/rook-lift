@@ -19,6 +19,8 @@ export const env = createEnv({
 
   client: {
     NEXT_PUBLIC_APP_URL: z.string().url(),
+    NEXT_PUBLIC_CONTACT_EMAIL: z.string().email(),
+    NEXT_PUBLIC_CONTACT_PHONE: z.string(),
   },
 
   runtimeEnv: {
@@ -33,6 +35,8 @@ export const env = createEnv({
     ARCJET_KEY: process.env.ARCJET_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+    NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+    NEXT_PUBLIC_CONTACT_PHONE: process.env.NEXT_PUBLIC_CONTACT_PHONE,
   },
   emptyStringAsUndefined: true,
 });

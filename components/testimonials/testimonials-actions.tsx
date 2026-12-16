@@ -73,9 +73,9 @@ export default function TestimonialsActions({
         return;
       }
       setShowConfirmation(false);
-      toast.success("Testimonial deleted successfully.");
+      toast.success("Review deleted successfully.");
     } catch (error) {
-      toast.error("Failed to delete testimonial.");
+      toast.error("Failed to delete review.");
       console.error("Delete error:", error);
     } finally {
       setDeletingTestimonial(false);
@@ -132,18 +132,22 @@ export default function TestimonialsActions({
           onClick={handleClick}
           disabled={deletingTestimonial}
         >
-          {deletingTestimonial ? "Deleting..." : "Delete Testimonial"}
+          {deletingTestimonial ? (
+            <LoadingDots text="Deleting Review" />
+          ) : (
+            "Delete Review"
+          )}
         </Button>
       </Card>
       <Confirmation
         open={showConfirmation}
         confirmText={testimonial.authorName}
-        confirmDesc={`This will permanently delete the testimonial for ${testimonial.authorName}. This action cannot be undone.`}
+        confirmDesc={`This will permanently delete the review for ${testimonial.authorName}. This action cannot be undone.`}
         onConfirm={handleDeleteTestimonial}
         onCancel={handleCancel}
         isLoading={deletingTestimonial}
-        actionText="Delete Testimonial"
-        loadingText="Deleting Testimonial"
+        actionText="Delete Review"
+        loadingText="Deleting Review"
       />
     </>
   );

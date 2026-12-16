@@ -1,4 +1,5 @@
 import ContactForm from "@/components/contact-form";
+import { env } from "@/env";
 
 export default function ContactPage() {
   return (
@@ -13,8 +14,17 @@ export default function ContactPage() {
           at:
         </p>
         <ul>
-          <li>Email: support@oluoko.dev</li>
-          <li>Phone: +254 795 300 647</li>
+          <li>
+            WhatsApp:{" "}
+            <a
+              href={`https://wa.me/${env.NEXT_PUBLIC_CONTACT_PHONE.replace(/\D/g, "")}?text=${encodeURIComponent("Hi, I have a question and need assistance about your chess app, Rook Lift.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline hover:text-green-500"
+            >
+              {env.NEXT_PUBLIC_CONTACT_PHONE}
+            </a>
+          </li>
         </ul>
       </div>
     </div>

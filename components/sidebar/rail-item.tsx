@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import {
   Tooltip,
   TooltipContent,
@@ -12,27 +12,19 @@ import { DefaultLink, SidebarItem, SidebarLinkComponent } from ".";
 interface RailItemProps {
   item: SidebarItem;
   active: boolean;
+  highlighted: boolean;
   linkComponent?: SidebarLinkComponent;
   onNavigate?: (item: SidebarItem) => void;
-}
-
-function ActiveNotch() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 14 72"
-      className="pointer-events-none absolute top-1/2 -right-3.5 h-[72px] w-3.5 -translate-y-1/2 fill-primary"
-    >
-      <path d="M0 0C0 12 14 16 14 36C14 56 0 60 0 72Z" />
-    </svg>
-  );
+  children?: ReactNode;
 }
 
 export function RailItem({
   item,
   active,
+  highlighted,
   linkComponent,
   onNavigate,
+  children,
 }: RailItemProps) {
   const Icon = item.icon;
   const Anchor: SidebarLinkComponent = linkComponent ?? DefaultLink;
@@ -52,18 +44,22 @@ export function RailItem({
           aria-current={active ? "page" : undefined}
           onClick={handleClick}
           className={cn(
-            "relative flex size-12 items-center justify-center rounded-full outline-none transition-all duration-200",
+            "relative z-10 flex size-[var(--item)] items-center justify-center rounded-full outline-none transition-colors duration-300",
             "focus-visible:ring-2 focus-visible:ring-primary-foreground/70",
-            active
-              ? "translate-x-2 bg-primary-foreground text-primary"
-              : "text-primary-foreground/60 hover:text-primary-foreground",
+            highlighted ? "text-primary" : "text-primary-foreground/60",
           )}
         >
-          <Icon className="size-[18px]" strokeWidth={1.75} />
-          {active && <ActiveNotch />}
+          <span
+            className={cn(
+              "flex transition-transform duration-300 ease-out motion-reduce:transition-none",
+              highlighted && "translate-x-2",
+            )}
+          >
+            {children ?? <Icon className="size-[18px]" strokeWidth={1.75} />}
+          </span>
         </Anchor>
       </TooltipTrigger>
-      <TooltipContent side="right" sideOffset={active ? 24 : 16}>
+      <TooltipContent side="right" sideOffset={highlighted ? 32 : 16}>
         {item.label}
       </TooltipContent>
     </Tooltip>

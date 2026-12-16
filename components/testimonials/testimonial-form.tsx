@@ -24,9 +24,9 @@ import {
 import type { Testimonial } from "@/lib/prisma/client";
 
 const STATUS_COPY = {
-  draft: "Waiting for review. It goes public once approved.",
-  active: "Live. Saving changes sends it back for review.",
-  inactive: "Currently hidden. Saving changes sends it back for review.",
+  draft: "Checking review. It goes public once approved.",
+  active: "Live. Saving changes sends it back for checking.",
+  inactive: "Currently hidden. Saving changes sends it back for checking.",
 };
 
 type Props = {
@@ -146,10 +146,8 @@ export default function TestimonialForm({ user, testimonial }: Props) {
         </div>
 
         <SubmitButton
-          text={testimonial ? "Update Testimonial" : "Create New Testimonial"}
-          loadingText={
-            testimonial ? "Updating Testimonial" : "Creating Testimonial"
-          }
+          text={testimonial ? "Update Review" : "Post A Review"}
+          loadingText={testimonial ? "Updating Review" : "Posting Review"}
         />
       </form>
       {testimonial && (
@@ -159,14 +157,14 @@ export default function TestimonialForm({ user, testimonial }: Props) {
             variant="destructive"
             onClick={() => setConfirming(true)}
           >
-            Delete Testimonial
+            Delete Review
           </Button>
           <Confirmation
             open={confirming}
             confirmText={testimonial.authorName}
-            actionText="Delete Testimonial"
-            loadingText="Deleting Testimonial"
-            confirmDesc="Are you sure you want to delete this testimonial? This action cannot be undone."
+            actionText="Delete Review"
+            loadingText="Deleting Review"
+            confirmDesc="Are you sure you want to delete this review? This action cannot be undone."
             onCancel={() => setConfirming(false)}
             onConfirm={() => handleDelete(testimonial.id)}
             isLoading={deleting}

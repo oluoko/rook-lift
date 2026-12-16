@@ -1,24 +1,27 @@
 import { cn } from "@/lib/utils";
 
 interface ActiveIndicatorProps {
-  index: number;
+  top: number;
+  visible: boolean;
+  animate: boolean;
 }
 
-export function ActiveIndicator({ index }: ActiveIndicatorProps) {
-  const visible = index >= 0;
-  const offset = Math.max(index, 0);
-
+export function ActiveIndicator({
+  top,
+  visible,
+  animate,
+}: ActiveIndicatorProps) {
   return (
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none absolute top-0 left-2 z-10 size-[var(--item)] rounded-full bg-primary-foreground",
-        "transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
+        "pointer-events-none absolute top-0 left-[calc(4rem_-_var(--item))] size-[var(--item)] rounded-full bg-primary-foreground",
+        "transition-opacity duration-200",
+        animate && "transition-[transform,opacity] duration-300 ease-out",
+        "motion-reduce:transition-none",
         visible ? "opacity-100" : "opacity-0",
       )}
-      style={{
-        transform: `translateY(calc(${offset} * (var(--item) + var(--gap))))`,
-      }}
+      style={{ transform: `translateY(${top}px)` }}
     >
       <svg
         viewBox="0 0 14 64"

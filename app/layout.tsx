@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rook Lift",
+  title: { template: "%s | Rook Lift", default: "Rook Lift" },
   description: "A chess application",
   icons: { icon: "/pieces/nightrd-w.svg" },
 };

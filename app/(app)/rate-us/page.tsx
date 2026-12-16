@@ -7,8 +7,8 @@ import TestimonialForm from "@/components/testimonials/testimonial-form";
 
 export const generateMetadata = () => {
   return Meta({
-    title: "Testimonial",
-    description: "Manage your testimonial.",
+    title: "Rate Us",
+    description: "Manage your review.",
   });
 };
 
@@ -25,11 +25,11 @@ export default async function TestimonialPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h2 className="text-xl font-semibold">
-          {testimonial ? "Edit Testimonial" : "Write a Testimonial"}
+          {testimonial ? "Update Your Review" : "Write a Review"}
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
           {testimonial
-            ? "Update your existing testimonial below."
+            ? "Update your existing review below."
             : "Share your experience with us."}
         </p>
       </div>

@@ -13,7 +13,6 @@ import Popup from "@/components/popup";
 import arbiter from "@/lib/arbiter";
 import { getKingPosition } from "@/actions/get-moves";
 import { resign, takeBack } from "@/actions/game";
-import ThemeToggle from "@/components/ui/them-toggle";
 
 export default function Board() {
   const [flipped, setFlipped] = useState(false);
@@ -62,8 +61,8 @@ export default function Board() {
   };
 
   return (
-    <div className="flex flex-col md:flex-row gap-4">
-      <div className="relative size-[95vw] md:size-[95vh] p-1 bg-red-950/70">
+    <div className="flex flex-col xl:flex-row gap-4">
+      <div className="relative size-[var(--board-size,95vmin)] shrink-0 p-1 bg-red-950/70">
         <AspectRatio ratio={1}>
           <div className="grid grid-cols-8 grid-rows-8 size-full">
             {ranks.map((rank) =>
@@ -88,29 +87,24 @@ export default function Board() {
         </AspectRatio>
       </div>
 
-      <div className="flex flex-row md:flex-col justify-between ">
-        <div className="flex flex-row md:flex-col gap-2 items-center justify-center">
-          <ThemeToggle className="" />
-        </div>
-        <div className="flex flex-row md:flex-col gap-2 items-center justify-center">
-          <Button variant="outline" onClick={() => setFlipped((f) => !f)}>
-            <ArrowDownUp />
-          </Button>
+      <div className="flex flex-row xl:flex-col gap-2 items-center justify-center xl:justify-end">
+        <Button variant="outline" onClick={() => setFlipped((f) => !f)}>
+          <ArrowDownUp />
+        </Button>
 
-          <Button
-            variant="destructive"
-            onClick={() => dispatch(resign(boardState.turn))}
-          >
-            <Flag />
-          </Button>
-          <Button
-            onClick={() => {
-              dispatch(takeBack());
-            }}
-          >
-            <Undo />
-          </Button>
-        </div>
+        <Button
+          variant="destructive"
+          onClick={() => dispatch(resign(boardState.turn))}
+        >
+          <Flag />
+        </Button>
+        <Button
+          onClick={() => {
+            dispatch(takeBack());
+          }}
+        >
+          <Undo />
+        </Button>
       </div>
     </div>
   );

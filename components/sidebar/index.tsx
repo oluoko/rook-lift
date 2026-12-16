@@ -1,24 +1,26 @@
-import { LogOut } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
-import { RailItem } from "@/components/sidebar/rail-item";
-import { ActiveIndicator } from "@/components/sidebar/active-indicator";
-import { UserAvatar } from "@/components/sidebar/user-avatar";
+"use client";
+
 import {
   forwardRef,
+  useState,
   type ComponentType,
   type CSSProperties,
   type MouseEventHandler,
   type ReactNode,
 } from "react";
+import { LogOut } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+import { RailItem } from "@/components/sidebar/rail-item";
+import { RailButton } from "@/components/sidebar/rail-button";
+import { RailSlot } from "@/components/sidebar/rail-slot";
+import { RailThemeToggle } from "@/components/sidebar/rail-theme-toggle";
+import { ActiveIndicator } from "@/components/sidebar/active-indicator";
+import { UserAvatar } from "@/components/sidebar/user-avatar";
+import { useRailIndicator } from "@/components/sidebar/use-rail-indicator";
+import Logo from "../logo";
 
 export interface SidebarLinkProps {
   href: string;
@@ -45,9 +47,10 @@ export interface SidebarUser {
 }
 
 export interface SidebarProps {
-  logo: ReactNode;
   items: SidebarItem[];
   activeId: string;
+  profileItem?: SidebarItem;
+  loginItem?: SidebarItem;
   user?: SidebarUser | null;
   isUserLoading?: boolean;
   linkComponent?: SidebarLinkComponent;
@@ -64,10 +67,16 @@ export const DefaultLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
 
 const RAIL_VARS = { "--item": "3rem", "--gap": "0.5rem" } as CSSProperties;
 
+function getRailId(target: EventTarget): string | null {
+  if (!(target instanceof Element)) return null;
+  return target.closest<HTMLElement>("[data-rail-id]")?.dataset.railId ?? null;
+}
+
 export function Sidebar({
-  logo,
   items,
   activeId,
+  profileItem,
+  loginItem,
   user,
   isUserLoading,
   linkComponent,
@@ -75,61 +84,111 @@ export function Sidebar({
   onLogout,
   className,
 }: SidebarProps) {
-  const activeIndex = items.findIndex((item) => item.id === activeId);
+  const [hoverId, setHoverId] = useState<string | null>(null);
+  const targetId = hoverId ?? (activeId || null);
+
+  const layoutKey = [
+    items.map((item) => item.id).join(","),
+    isUserLoading,
+    Boolean(user),
+    activeId === profileItem?.id,
+    Boolean(loginItem),
+    Boolean(onLogout),
+  ].join("|");
+
+  const { containerRef, top, visible, animate } = useRailIndicator(
+    targetId,
+    layoutKey,
+  );
 
   return (
     <TooltipProvider>
       <aside
         className={cn(
-          "sticky top-0 hidden h-dvh w-[104px] shrink-0 flex-col items-center gap-3 px-5 py-3 md:flex",
+          "sticky top-0 z-30 hidden h-dvh w-[104px] shrink-0 flex-col items-center gap-3 px-5 py-3 md:flex",
           className,
         )}
       >
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-semibold text-primary-foreground">
-          {logo}
-        </div>
+        <Logo />
 
-        <div className="flex min-h-0 w-16 flex-1 flex-col items-center rounded-full bg-primary pt-8 pb-5">
-          <nav aria-label="Main" className="relative" style={RAIL_VARS}>
-            <ActiveIndicator index={activeIndex} />
-            <ul className="flex flex-col gap-[var(--gap)]">
+        <div
+          ref={containerRef}
+          style={RAIL_VARS}
+          className="relative flex min-h-0 w-16 flex-1 flex-col items-center rounded-full bg-primary py-10"
+          onMouseOver={(event) => setHoverId(getRailId(event.target))}
+          onFocus={(event) => setHoverId(getRailId(event.target))}
+          onMouseLeave={() => setHoverId(null)}
+          onBlur={() => setHoverId(null)}
+        >
+          <ActiveIndicator top={top} visible={visible} animate={animate} />
+
+          <nav aria-label="Main">
+            <ul>
               {items.map((item) => (
-                <li key={item.id}>
+                <RailSlot key={item.id} id={item.id}>
                   <RailItem
                     item={item}
                     active={item.id === activeId}
+                    highlighted={item.id === targetId}
                     linkComponent={linkComponent}
                     onNavigate={onNavigate}
                   />
-                </li>
+                </RailSlot>
               ))}
             </ul>
           </nav>
 
-          <div className="mt-auto flex flex-col items-center gap-3">
+          <ul aria-label="Account" className="mt-auto">
             {isUserLoading && (
-              <Skeleton className="size-12 rounded-full bg-primary-foreground/15" />
+              <RailSlot>
+                <Skeleton className="size-[var(--item)] rounded-full bg-primary-foreground/15" />
+              </RailSlot>
             )}
-            {!isUserLoading && user && <UserAvatar user={user} />}
-            {!isUserLoading && user && onLogout && (
-              <Tooltip>
-                <TooltipTrigger>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={onLogout}
-                    aria-label="Log out"
-                    className="size-12 rounded-full text-primary-foreground/60 hover:bg-transparent hover:text-primary-foreground dark:hover:bg-transparent"
+
+            {!isUserLoading &&
+              user &&
+              profileItem &&
+              activeId !== profileItem.id && (
+                <RailSlot id={profileItem.id}>
+                  <RailItem
+                    item={profileItem}
+                    active={false}
+                    highlighted={profileItem.id === targetId}
+                    linkComponent={linkComponent}
+                    onNavigate={onNavigate}
                   >
-                    <LogOut className="size-[18px]" strokeWidth={1.75} />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent side="right" sideOffset={16}>
-                  Log out
-                </TooltipContent>
-              </Tooltip>
+                    <UserAvatar user={user} />
+                  </RailItem>
+                </RailSlot>
+              )}
+
+            <RailSlot id="theme">
+              <RailThemeToggle highlighted={targetId === "theme"} />
+            </RailSlot>
+
+            {!isUserLoading && !user && loginItem && (
+              <RailSlot id={loginItem.id}>
+                <RailItem
+                  item={loginItem}
+                  active={loginItem.id === activeId}
+                  highlighted={loginItem.id === targetId}
+                  linkComponent={linkComponent}
+                  onNavigate={onNavigate}
+                />
+              </RailSlot>
             )}
-          </div>
+
+            {!isUserLoading && user && onLogout && (
+              <RailSlot id="logout">
+                <RailButton
+                  label="Log out"
+                  icon={LogOut}
+                  highlighted={targetId === "logout"}
+                  onClick={onLogout}
+                />
+              </RailSlot>
+            )}
+          </ul>
         </div>
       </aside>
     </TooltipProvider>

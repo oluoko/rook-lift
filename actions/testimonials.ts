@@ -25,7 +25,7 @@ function revalidateTestimonials() {
   revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/admin/testimonials");
-  revalidatePath("/testimonial");
+  revalidatePath("/rate-us");
 }
 
 export async function createTestimonial(
@@ -55,7 +55,7 @@ export async function createTestimonial(
   });
 
   revalidateTestimonials();
-  redirect("/testimonial");
+  redirect("/rate-us");
 }
 
 export async function editTestimonial(prevState: unknown, formData: FormData) {
@@ -87,7 +87,7 @@ export async function editTestimonial(prevState: unknown, formData: FormData) {
     await deleteUnusedImage(existing.authorImage);
 
   revalidateTestimonials();
-  redirect("/testimonial");
+  redirect("/rate-us");
 }
 
 export async function deleteTestimonial(testimonialId: string) {
@@ -101,7 +101,7 @@ export async function deleteTestimonial(testimonialId: string) {
   await deleteUnusedImage(existing.authorImage);
 
   revalidateTestimonials();
-  redirect("/testimonial");
+  redirect("/rate-us");
 }
 
 export async function updateUserTestimonialStatus(

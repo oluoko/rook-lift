@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
       <div className="flex max-w-md flex-col items-center space-y-6">
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border bg-card text-5xl shadow-sm">
+        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border bg-destructive text-5xl shadow-sm">
           ♜
         </div>
 
