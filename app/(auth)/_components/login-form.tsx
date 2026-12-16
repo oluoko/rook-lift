@@ -56,9 +56,11 @@ export default function LoginForm() {
 
       <OAuthBtns />
 
-      <CustomSeparator text=" Or " />
+      {/* 
 
-      {/* <form onSubmit={handleSubmit} className="w-full space-y-4">
+      <CustomSeparator text=" Or " />
+      
+      <form onSubmit={handleSubmit} className="w-full space-y-4">
         <div className="space-y-2">
           <Input
             type="email"
