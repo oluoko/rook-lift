@@ -1,19 +1,21 @@
-import { useSession } from "@/lib/auth-client";
+import { getSession } from "@/actions/users";
 import { LayoutDashboard, Users, UserStar, Settings } from "lucide-react";
 import { redirect } from "next/navigation";
 import { ReactNode } from "react";
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
-  const { data: session, isPending } = useSession();
+export default async function AdminLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const session = await getSession();
 
-  if (isPending) return null;
-
-  if (!session) return redirect("/login");
+  if (!session) redirect("/login");
 
   const isAdmin =
     session.user.role === "ADMIN" || session.user.role === "SUPERADMIN";
 
-  if (!isAdmin) return redirect("/");
+  if (!isAdmin) redirect("/");
 
   const navMain = [
     {

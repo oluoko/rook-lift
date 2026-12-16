@@ -296,7 +296,7 @@
   text-align: left;
 }
 
-.moves-list div[data-number]:nth-child[odd]::before {
+.moves-list div[data-number]:nth-child(odd)::before {
   content: attr(data-number);
   position: absolute;
   left: 0;
