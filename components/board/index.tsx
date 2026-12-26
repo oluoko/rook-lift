@@ -68,23 +68,26 @@ export default function Board() {
     <div className="flex flex-col xl:flex-row gap-4">
       <div className="relative size-[var(--board-size,95vmin)] shrink-0 p-1 bg-red-950/70">
         <AspectRatio ratio={1}>
-          <ArrowLayer flipped={flipped}>
-            <div className="grid grid-cols-8 grid-rows-8 size-full">
-              {ranks.map((rank) =>
-                files.map((file) => (
-                  <Square
-                    key={`${file}-${rank}`}
-                    isDark={(rank + file) % 2 === 0}
-                    rankLabel={file === files[0] ? rank : undefined}
-                    className={getClassName(rank - 1, file - 1)}
-                    fileLabel={
-                      rank === ranks[7] ? getCharacter(file) : undefined
-                    }
-                  />
-                )),
-              )}
-            </div>
-
+          <ArrowLayer
+            flipped={flipped}
+            board={
+              <div className="grid grid-cols-8 grid-rows-8 size-full">
+                {ranks.map((rank) =>
+                  files.map((file) => (
+                    <Square
+                      key={`${file}-${rank}`}
+                      isDark={(rank + file) % 2 === 0}
+                      rankLabel={file === files[0] ? rank : undefined}
+                      className={getClassName(rank - 1, file - 1)}
+                      fileLabel={
+                        rank === ranks[7] ? getCharacter(file) : undefined
+                      }
+                    />
+                  )),
+                )}
+              </div>
+            }
+          >
             <div className={cn("contents", !isLive && "pointer-events-none")}>
               <Pieces flipped={flipped} />
             </div>

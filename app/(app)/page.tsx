@@ -10,9 +10,9 @@ export default function Home() {
     <div className="w-full [container-type:inline-size]">
       <div
         className={cn(
-          "flex min-h-[calc(100dvh-6rem)] w-full flex-col items-center justify-center gap-2 p-2",
-          "md:min-h-[calc(100dvh-1.5rem)] xl:flex-row",
-          "[--board-size:min(calc(100cqw_-_1rem),calc(100dvh_-_10rem))]",
+          "flex min-h-[calc(100dvh-6rem)] w-full flex-col items-center justify-center gap-2 px-0 py-2",
+          "md:min-h-[calc(100dvh-1.5rem)] md:px-2 xl:flex-row",
+          "[--board-size:100cqw]",
           "md:[--board-size:min(calc(100cqw_-_1rem),calc(100dvh_-_6.5rem))]",
           "xl:[--board-size:min(calc(100cqw_-_26.5rem),calc(100dvh_-_2.5rem))]",
         )}
