@@ -15,8 +15,8 @@ export const initialGameState: GameState = {
 };
 
 export const COLORS: Record<string, string> = {
-  orange: "rgba(255, 170, 0, 0.82)",
-  green: "rgba(21, 120, 27, 0.82)",
-  red: "rgba(220, 40, 40, 0.82)",
-  blue: "rgba(0, 120, 215, 0.82)",
+  orange: "rgb(255, 170, 0)",
+  green: "rgb(21, 120, 27)",
+  red: "rgb(220, 40, 40)",
+  blue: "rgb(0, 120, 215)",
 };
