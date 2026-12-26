@@ -15,7 +15,7 @@ export default function Popup() {
   };
   const makeMove = useMakeMove();
   const { isLive } = useViewedPosition();
-  const { status, promotion, turn } = boardState;
+  const { status, promotion, turn, resultDismissed } = boardState;
 
   if (!isLive || status === "ongoing") return null;
 
@@ -40,5 +40,5 @@ export default function Popup() {
     );
   }
 
-  return <GameEnds status={status} />;
+  return resultDismissed ? null : <GameEnds status={status} />;
 }

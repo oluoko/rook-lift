@@ -1,6 +1,8 @@
 "use client";
 
 import { Bot, Lock, Users } from "lucide-react";
+import { newGame, startGame } from "@/actions/game";
+import { Button } from "@/components/ui/button";
 import { useBoardContext } from "@/context/board-context";
 import { useEngineStore } from "@/hooks/use-engine-store";
 import { LEVELS, type Level } from "@/lib/engine/levels";
@@ -11,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { GameState } from "@/lib/types";
+import type { GameAction, GameState } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const triggerClass =
@@ -43,67 +45,81 @@ function OpponentLabel({ label, side }: (typeof OPPONENTS)[number]) {
 }
 
 export default function EngineSettings() {
-  const { boardState } = useBoardContext() as { boardState: GameState };
+  const { boardState, dispatch } = useBoardContext() as {
+    boardState: GameState;
+    dispatch: (action: GameAction) => void;
+  };
   const { enabled, playerColor, level, configure } = useEngineStore();
-  const started = boardState.movesList.length > 0;
+  const { started, status } = boardState;
+  const isOver = status !== "ongoing" && status !== "promoting";
   const opponent = enabled ? playerColor : "human";
   const selectedOpponent = OPPONENTS.find(({ value }) => value === opponent)!;
 
   return (
-    <div className="grid auto-cols-fr grid-flow-col gap-2 border-b pb-3 text-left">
-      <div className="flex min-w-0 flex-col gap-1">
-        <span className={labelClass}>Opponent</span>
-        <Select
-          value={opponent}
-          onValueChange={(value) =>
-            configure(
-              value === "w" || value === "b"
-                ? { enabled: true, playerColor: value }
-                : { enabled: false },
-            )
-          }
-        >
-          <SelectTrigger className={triggerClass} aria-label="Opponent">
-            <SelectValue>
-              <OpponentLabel {...selectedOpponent} />
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {OPPONENTS.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                <OpponentLabel {...option} />
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      {enabled && (
+    <div className="flex flex-col gap-2 border-b pb-3">
+      <div className="grid auto-cols-fr grid-flow-col gap-2 text-left">
         <div className="flex min-w-0 flex-col gap-1">
-          <span className={labelClass}>
-            Strength
-            {started && (
-              <Lock className="size-3" aria-label="Locked during game" />
-            )}
-          </span>
+          <span className={labelClass}>Opponent</span>
           <Select
-            value={level}
-            disabled={started}
-            onValueChange={(value) => configure({ level: value as Level })}
+            value={opponent}
+            onValueChange={(value) =>
+              configure(
+                value === "w" || value === "b"
+                  ? { enabled: true, playerColor: value }
+                  : { enabled: false },
+              )
+            }
           >
-            <SelectTrigger className={triggerClass} aria-label="Engine level">
-              <SelectValue>{LEVELS[level as Level].label}</SelectValue>
+            <SelectTrigger className={triggerClass} aria-label="Opponent">
+              <SelectValue>
+                <OpponentLabel {...selectedOpponent} />
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              {Object.entries(LEVELS).map(([key, { label }]) => (
-                <SelectItem key={key} value={key}>
-                  {label}
+              {OPPONENTS.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  <OpponentLabel {...option} />
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
-      )}
+
+        {enabled && (
+          <div className="flex min-w-0 flex-col gap-1">
+            <span className={labelClass}>
+              Strength
+              {started && (
+                <Lock className="size-3" aria-label="Locked during game" />
+              )}
+            </span>
+            <Select
+              value={level}
+              disabled={started}
+              onValueChange={(value) => configure({ level: value as Level })}
+            >
+              <SelectTrigger className={triggerClass} aria-label="Engine level">
+                <SelectValue>{LEVELS[level as Level].label}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {Object.entries(LEVELS).map(([key, { label }]) => (
+                  <SelectItem key={key} value={key}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+      </div>
+
+      <Button
+        className="w-full"
+        disabled={started && !isOver}
+        onClick={() => dispatch(isOver ? newGame() : startGame())}
+      >
+        {isOver ? "New Game" : started ? "Game in progress" : "Start Game"}
+      </Button>
     </div>
   );
 }

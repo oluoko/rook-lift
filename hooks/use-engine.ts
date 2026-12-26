@@ -11,9 +11,10 @@ export function useEngine() {
   const { boardState } = useBoardContext() as { boardState: GameState };
   const { enabled, playerColor, level } = useEngineStore();
   const makeMove = useMakeMove();
-  const { position, turn, status } = boardState;
+  const { position, turn, status, started } = boardState;
 
-  const isEngineTurn = enabled && status === "ongoing" && turn !== playerColor;
+  const isEngineTurn =
+    started && enabled && status === "ongoing" && turn !== playerColor;
 
   const play = useEffectEvent((uci: string) => {
     const { from, to, promotion } = parseUciMove(uci);

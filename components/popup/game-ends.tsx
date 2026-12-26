@@ -1,4 +1,5 @@
-import { newGame } from "@/actions/game";
+import { X } from "lucide-react";
+import { dismissResult, newGame } from "@/actions/game";
 import { PieceImage } from "@/components/board/bits/pieces";
 import { Button } from "@/components/ui/button";
 import { useBoardContext } from "@/context/board-context";
@@ -29,7 +30,16 @@ export default function GameEnds({ status }: { status: GameStatus }) {
 
   return (
     <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="flex flex-col items-center gap-2 md:gap-4 rounded-md shadow-xl border bg-background text-foreground p-2 md:p-4 w-[90vw] md:w-[35vw]">
+      <div className="relative flex flex-col items-center gap-2 md:gap-4 rounded-md shadow-xl border bg-background text-foreground p-2 pt-10 md:p-4 md:pt-12 w-[90vw] md:w-[35vw]">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Close"
+          className="absolute top-1 right-1"
+          onClick={() => dispatch(dismissResult())}
+        >
+          <X />
+        </Button>
         {ending.king && <PieceImage piece={ending.king} />}
         <p>{ending.text}</p>
         <Button className="w-full" onClick={() => dispatch(newGame())}>

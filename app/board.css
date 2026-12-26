@@ -284,6 +284,13 @@
   pointer-events: none;
 }
 
+.square.last-move {
+  background-image: linear-gradient(
+    rgba(255, 221, 0, 0.45),
+    rgba(255, 221, 0, 0.45)
+  );
+}
+
 .moves-list {
   align-content: start;
   font-size: 1.1em;

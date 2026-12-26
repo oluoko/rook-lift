@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
+import { toast } from "sonner";
 import { clearCandidates, generateCandidateMoves } from "@/actions/game";
 import { useBoardContext } from "@/context/board-context";
 import { useEngine } from "@/hooks/use-engine";
@@ -19,7 +20,14 @@ export default function Pieces({ flipped }: { flipped: boolean }) {
     boardState: GameState;
     dispatch: (action: GameAction) => void;
   };
-  const { turn, castlingDirections, position, candidateMoves } = boardState;
+  const {
+    turn,
+    status,
+    started,
+    castlingDirections,
+    position,
+    candidateMoves,
+  } = boardState;
   const { position: currentPosition, ply } = useViewedPosition();
   const previousPosition = position[ply - 1];
 
@@ -27,6 +35,7 @@ export default function Pieces({ flipped }: { flipped: boolean }) {
   const [selected, setSelected] = useState<Selection | null>(null);
   const makeMove = useMakeMove();
   const { isEngineTurn } = useEngine();
+  const canPlay = started && status === "ongoing" && !isEngineTurn;
 
   const locate = (clientX: number, clientY: number) => {
     const board = boardRef.current;
@@ -49,7 +58,7 @@ export default function Pieces({ flipped }: { flipped: boolean }) {
     candidateMoves.includes(`${rank},${file}`);
 
   const showMoves = ({ rank, file, piece }: Selection) => {
-    if (piece[0] !== turn || isEngineTurn) {
+    if (!canPlay || piece[0] !== turn) {
       dispatch(clearCandidates());
       return;
     }
@@ -71,7 +80,7 @@ export default function Pieces({ flipped }: { flipped: boolean }) {
   const attemptMove = (from: Selection, to: SquareCoords) => {
     setSelected(null);
 
-    const movable = from.piece[0] === turn && !isEngineTurn;
+    const movable = canPlay && from.piece[0] === turn;
     const current = currentPosition[from.rank][from.file] === from.piece;
 
     if (movable && current && isCandidate(to)) makeMove(from, to);
@@ -85,6 +94,11 @@ export default function Pieces({ flipped }: { flipped: boolean }) {
     piece: Piece,
   ) => {
     if (e.button !== 0) return;
+
+    if (!started) {
+      toast.info("Press Start Game to begin");
+      return;
+    }
 
     if (selected && isCandidate({ rank, file })) {
       attemptMove(selected, { rank, file });

@@ -23,6 +23,14 @@ export type AllCastlingDirections = {
   b: CastlingDirections;
 };
 export type SquareCoords = { rank: number; file: number };
+
+export type ArrowColor = "orange" | "green" | "red" | "blue";
+export interface Arrow {
+  from: SquareCoords;
+  to: SquareCoords;
+  color?: ArrowColor;
+}
+
 export type Turn = "w" | "b";
 
 export type GameStatus =
@@ -46,6 +54,8 @@ export type GameState = {
   promotion: { from: SquareCoords; to: SquareCoords } | null;
   castlingDirections: AllCastlingDirections;
   castlingHistory: AllCastlingDirections[];
+  started: boolean;
+  resultDismissed: boolean;
 };
 
 export type MovePayload = {
@@ -60,6 +70,8 @@ type Action<T extends string, P = undefined> = P extends undefined
   : { type: T; payload: P };
 
 export type GameAction =
+  | Action<"START_GAME">
+  | Action<"DISMISS_RESULT">
   | Action<"MOVE", MovePayload>
   | Action<"GENERATE_CANDIDATE_MOVES", CandidateMoves>
   | Action<"CLEAR_CANDIDATE_MOVES">

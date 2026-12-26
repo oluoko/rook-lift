@@ -7,6 +7,10 @@ import type {
   Turn,
 } from "@/lib/types";
 
+export const startGame = (): GameAction => ({ type: "START_GAME" });
+
+export const dismissResult = (): GameAction => ({ type: "DISMISS_RESULT" });
+
 export const commitMove = (payload: MovePayload): GameAction => ({
   type: "MOVE",
   payload,

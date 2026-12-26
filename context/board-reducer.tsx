@@ -7,6 +7,12 @@ export const boardReducer = (
   action: GameAction,
 ): GameState => {
   switch (action.type) {
+    case "START_GAME":
+      return { ...state, started: true };
+
+    case "DISMISS_RESULT":
+      return { ...state, resultDismissed: true };
+
     case "MOVE": {
       const { newPosition, notation, castlingDirections, status } =
         action.payload;
@@ -21,6 +27,7 @@ export const boardReducer = (
         status,
         promotion: null,
         candidateMoves: [],
+        resultDismissed: false,
       };
     }
 
@@ -42,6 +49,8 @@ export const boardReducer = (
       return {
         ...state,
         status: action.payload === "w" ? "white-resigns" : "black-resigns",
+        candidateMoves: [],
+        resultDismissed: false,
       };
 
     case "TAKE_BACK": {
@@ -61,6 +70,7 @@ export const boardReducer = (
         status: "ongoing",
         promotion: null,
         candidateMoves: [],
+        resultDismissed: false,
       };
     }
 
