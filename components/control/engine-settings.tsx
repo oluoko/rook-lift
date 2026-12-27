@@ -102,9 +102,10 @@ export default function EngineSettings() {
                 <SelectValue>{LEVELS[level as Level].label}</SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {Object.entries(LEVELS).map(([key, { label }]) => (
+                {Object.entries(LEVELS).map(([key, { label, hint }]) => (
                   <SelectItem key={key} value={key}>
                     {label}
+                    <span className="text-xs text-muted-foreground">{hint}</span>
                   </SelectItem>
                 ))}
               </SelectContent>
