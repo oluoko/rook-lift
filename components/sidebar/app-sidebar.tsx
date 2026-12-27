@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   CircleHelp,
+  History,
   Home,
   LayoutDashboard,
   LogIn,
   MessageSquareText,
+  Puzzle,
   Star,
   UserRound,
 } from "lucide-react";
@@ -18,6 +20,18 @@ import { AppShell } from "@/components/sidebar/app-shell";
 import { SidebarItem } from ".";
 
 const HOME: SidebarItem = { id: "home", label: "Home", href: "/", icon: Home };
+const GAMES: SidebarItem = {
+  id: "games",
+  label: "My games",
+  href: "/games",
+  icon: History,
+};
+// const PUZZLES: SidebarItem = {
+//   id: "puzzles",
+//   label: "Puzzles",
+//   href: "/puzzles",
+//   icon: Puzzle,
+// };
 const PROFILE: SidebarItem = {
   id: "profile",
   label: "Profile",
@@ -70,7 +84,8 @@ export function AppSidebar({ children }: { children: ReactNode }) {
 
   const items: SidebarItem[] = [
     HOME,
-    ...(session ? [RATE_US] : []),
+    PUZZLES,
+    ...(session ? [GAMES, RATE_US] : []),
     // FAQS,
     CONTACT,
     ...(isAdmin ? [ADMIN] : []),
