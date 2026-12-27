@@ -5,6 +5,7 @@ import { ArrowDownUp, Flag, Undo } from "lucide-react";
 import { resign, takeBack } from "@/actions/game";
 import { getKingPosition } from "@/actions/get-moves";
 import ArrowLayer from "@/components/board/bits/arrow-layer";
+import CapturedPieces from "@/components/board/bits/captured-pieces";
 import Pieces from "@/components/board/bits/pieces";
 import Square from "@/components/board/bits/square";
 import Popup from "@/components/popup";
@@ -36,7 +37,8 @@ export default function Board() {
   const { position, ply, isLive } = useViewedPosition();
   const viewedTurn: Turn = ply % 2 === 0 ? "w" : "b";
 
-  const lastUci = getUciMoves(boardState.position.slice(0, ply + 1)).at(-1);
+  const history = boardState.position.slice(0, ply + 1);
+  const lastUci = getUciMoves(history).at(-1);
   const lastMove = lastUci ? parseUciMove(lastUci) : null;
   const lastSquares = lastMove ? [lastMove.from, lastMove.to] : [];
 
@@ -66,34 +68,38 @@ export default function Board() {
 
   return (
     <div className="flex flex-col xl:flex-row gap-4">
-      <div className="relative size-[var(--board-size,95vmin)] shrink-0 p-1 bg-red-950/70">
-        <AspectRatio ratio={1}>
-          <ArrowLayer
-            flipped={flipped}
-            board={
-              <div className="grid grid-cols-8 grid-rows-8 size-full">
-                {ranks.map((rank) =>
-                  files.map((file) => (
-                    <Square
-                      key={`${file}-${rank}`}
-                      isDark={(rank + file) % 2 === 0}
-                      rankLabel={file === files[0] ? rank : undefined}
-                      className={getClassName(rank - 1, file - 1)}
-                      fileLabel={
-                        rank === ranks[7] ? getCharacter(file) : undefined
-                      }
-                    />
-                  )),
-                )}
+      <div className="flex shrink-0 flex-col">
+        <CapturedPieces history={history} by={flipped ? "w" : "b"} />
+        <div className="relative size-[var(--board-size,95vmin)] shrink-0 bg-red-950/70 md:p-1">
+          <AspectRatio ratio={1}>
+            <ArrowLayer
+              flipped={flipped}
+              board={
+                <div className="grid grid-cols-8 grid-rows-8 size-full">
+                  {ranks.map((rank) =>
+                    files.map((file) => (
+                      <Square
+                        key={`${file}-${rank}`}
+                        isDark={(rank + file) % 2 === 0}
+                        rankLabel={file === files[0] ? rank : undefined}
+                        className={getClassName(rank - 1, file - 1)}
+                        fileLabel={
+                          rank === ranks[7] ? getCharacter(file) : undefined
+                        }
+                      />
+                    )),
+                  )}
+                </div>
+              }
+            >
+              <div className={cn("contents", !isLive && "pointer-events-none")}>
+                <Pieces flipped={flipped} />
               </div>
-            }
-          >
-            <div className={cn("contents", !isLive && "pointer-events-none")}>
-              <Pieces flipped={flipped} />
-            </div>
-          </ArrowLayer>
-          <Popup />
-        </AspectRatio>
+            </ArrowLayer>
+            <Popup />
+          </AspectRatio>
+        </div>
+        <CapturedPieces history={history} by={flipped ? "b" : "w"} />
       </div>
 
       <div className="flex flex-row xl:flex-col gap-2 items-center justify-center xl:justify-end">
