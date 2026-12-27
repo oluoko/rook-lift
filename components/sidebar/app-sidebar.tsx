@@ -84,7 +84,7 @@ export function AppSidebar({ children }: { children: ReactNode }) {
 
   const items: SidebarItem[] = [
     HOME,
-    PUZZLES,
+    // PUZZLES,
     ...(session ? [GAMES, RATE_US] : []),
     // FAQS,
     CONTACT,
