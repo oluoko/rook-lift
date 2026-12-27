@@ -8,9 +8,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { DARK, LIGHT } from "@/components/board/bits/square";
+import MiniBoard from "@/components/games/mini-board";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export default function Replay({ pgn }: { pgn: string }) {
   const [boards] = useState(() => {
@@ -34,26 +33,11 @@ export default function Replay({ pgn }: { pgn: string }) {
   ];
 
   return (
-    <div className="flex flex-col items-center gap-3 p-4">
-      <div className="grid aspect-square w-[min(90vw,75dvh)] grid-cols-8 grid-rows-8">
-        {boards[ply].flat().map((cell, i) => (
-          <div
-            key={i}
-            style={{
-              backgroundColor: (Math.floor(i / 8) + i) % 2 ? DARK : LIGHT,
-            }}
-          >
-            {cell && (
-              <div
-                className={cn(
-                  "piece size-full bg-contain bg-center bg-no-repeat",
-                  `${cell.color}${cell.type}`,
-                )}
-              />
-            )}
-          </div>
-        ))}
-      </div>
+    <div className="-mx-4 flex flex-col items-center gap-3 md:mx-0 md:p-4">
+      <MiniBoard
+        board={boards[ply]}
+        className="w-full md:w-[min(90vw,75dvh)]"
+      />
 
       <div className="flex gap-2">
         {steps.map(({ label, Icon, target }) => (
