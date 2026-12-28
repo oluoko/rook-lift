@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { playSound } from "@/lib/sounds";
 import type { GameAction, GameState } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -105,7 +106,9 @@ export default function EngineSettings() {
                 {Object.entries(LEVELS).map(([key, { label, hint }]) => (
                   <SelectItem key={key} value={key}>
                     {label}
-                    <span className="text-xs text-muted-foreground">{hint}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {hint}
+                    </span>
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -117,7 +120,10 @@ export default function EngineSettings() {
       <Button
         className="w-full"
         disabled={started && !isOver}
-        onClick={() => dispatch(isOver ? newGame() : startGame())}
+        onClick={() => {
+          if (!isOver) playSound("game-start");
+          dispatch(isOver ? newGame() : startGame());
+        }}
       >
         {isOver ? "New Game" : started ? "Game in progress" : "Start Game"}
       </Button>

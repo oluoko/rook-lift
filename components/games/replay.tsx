@@ -2,55 +2,21 @@
 
 import { useState } from "react";
 import { Chess } from "chess.js";
-import {
-  ChevronFirst,
-  ChevronLast,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import MiniBoard from "@/components/games/mini-board";
-import { Button } from "@/components/ui/button";
+import ChessBoard from "@/components/board/chess-board";
+
+const getMoves = (pgn: string) => {
+  const chess = new Chess();
+  chess.loadPgn(pgn);
+  return chess.history({ verbose: true }).map((move) => move.lan);
+};
 
 export default function Replay({ pgn }: { pgn: string }) {
-  const [boards] = useState(() => {
-    const chess = new Chess();
-    chess.loadPgn(pgn);
-    const moves = chess.history({ verbose: true });
-
-    return [
-      new Chess().board(),
-      ...moves.map((move) => new Chess(move.after).board()),
-    ];
-  });
-  const [ply, setPly] = useState(boards.length - 1);
-  const last = boards.length - 1;
-
-  const steps = [
-    { label: "First position", Icon: ChevronFirst, target: 0 },
-    { label: "Previous move", Icon: ChevronLeft, target: Math.max(ply - 1, 0) },
-    { label: "Next move", Icon: ChevronRight, target: Math.min(ply + 1, last) },
-    { label: "Latest position", Icon: ChevronLast, target: last },
-  ];
+  const [moves] = useState(() => getMoves(pgn));
+  const [ply, setPly] = useState(moves.length);
 
   return (
-    <div className="-mx-4 flex flex-col items-center gap-3 md:mx-0 md:p-4">
-      <MiniBoard
-        board={boards[ply]}
-        className="w-full md:w-[min(90vw,75dvh)]"
-      />
-
-      <div className="flex gap-2">
-        {steps.map(({ label, Icon, target }) => (
-          <Button
-            key={label}
-            variant="outline"
-            aria-label={label}
-            onClick={() => setPly(target)}
-          >
-            <Icon />
-          </Button>
-        ))}
-      </div>
+    <div className="-mx-4 md:mx-auto md:w-full md:max-w-[70dvh] md:p-4">
+      <ChessBoard moves={moves} ply={ply} onPlyChange={setPly} />
     </div>
   );
 }

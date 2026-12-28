@@ -1,10 +1,9 @@
 "use client";
 
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { useViewedPosition } from "@/hooks/ use-view";
 import { buildArrowPoints, isSameSquare, squareCenter } from "@/lib/arrows";
 import { COLORS } from "@/lib/constants";
-import type { Arrow, ArrowColor, Position, SquareCoords } from "@/lib/types";
+import type { Arrow, ArrowColor, SquareCoords } from "@/lib/types";
 
 const pickColor = (e: PointerEvent): ArrowColor => {
   if (e.shiftKey) return "green";
@@ -15,21 +14,22 @@ const pickColor = (e: PointerEvent): ArrowColor => {
 
 export default function ArrowLayer({
   flipped,
+  positionKey,
   board,
   children,
 }: {
   flipped: boolean;
+  positionKey: string;
   board: ReactNode;
   children: ReactNode;
 }) {
-  const { position } = useViewedPosition();
   const [drawn, setDrawn] = useState<{
-    position: Position;
+    positionKey: string;
     arrows: Arrow[];
     marks: SquareCoords[];
-  }>({ position, arrows: [], marks: [] });
+  }>({ positionKey, arrows: [], marks: [] });
   const pending = useRef<Omit<Arrow, "to"> | null>(null);
-  const isCurrent = drawn.position === position;
+  const isCurrent = drawn.positionKey === positionKey;
   const arrows = isCurrent ? drawn.arrows : [];
   const marks = isCurrent ? drawn.marks : [];
 
@@ -46,7 +46,7 @@ export default function ArrowLayer({
     const others = marks.filter((mark) => !isSameSquare(mark, square));
 
     setDrawn({
-      position,
+      positionKey,
       arrows,
       marks: others.length < marks.length ? others : [...marks, square],
     });
@@ -59,14 +59,14 @@ export default function ArrowLayer({
     const others = arrows.filter((other) => !matches(other));
 
     setDrawn({
-      position,
+      positionKey,
       marks,
       arrows: existing?.color === arrow.color ? others : [...others, arrow],
     });
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button === 0) setDrawn({ position, arrows: [], marks: [] });
+    if (e.button === 0) setDrawn({ positionKey, arrows: [], marks: [] });
     if (e.button !== 2) return;
 
     const square = squareAt(e);

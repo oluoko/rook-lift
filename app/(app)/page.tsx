@@ -14,7 +14,7 @@ export default function Home() {
           "md:min-h-[calc(100dvh-1.5rem)] md:p-2 xl:flex-row",
           "[--board-size:100cqw]",
           "md:[--board-size:min(calc(100cqw_-_1rem),calc(100dvh_-_9.5rem))]",
-          "xl:[--board-size:min(calc(100cqw_-_26.5rem),calc(100dvh_-_5.5rem))]",
+          "xl:[--board-size:min(calc(100cqw_-_26.5rem),calc(100dvh_-_8.5rem))]",
         )}
       >
         <Board />

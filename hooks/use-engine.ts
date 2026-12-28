@@ -7,6 +7,10 @@ import { stockfish } from "@/lib/engine/stockfish";
 import { getUciMoves, parseUciMove } from "@/lib/engine/uci";
 import type { GameState } from "@/lib/types";
 
+const REPLY_DELAY = 700;
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export function useEngine() {
   const { boardState } = useBoardContext() as { boardState: GameState };
   const { enabled, playerColor, level } = useEngineStore();
@@ -26,9 +30,15 @@ export function useEngine() {
 
     const controller = new AbortController();
 
-    stockfish
-      .getBestMove(getUciMoves(position), level, controller.signal)
-      .then(play)
+    const delay = position.length > 1 ? REPLY_DELAY : 0;
+
+    Promise.all([
+      stockfish.getBestMove(getUciMoves(position), level, controller.signal),
+      wait(delay),
+    ])
+      .then(([move]) => {
+        if (!controller.signal.aborted) play(move);
+      })
       .catch((error: Error) => toast.error(error.message));
 
     return () => controller.abort();

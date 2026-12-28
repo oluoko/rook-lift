@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Chess, type Square } from "chess.js";
+import { Chess } from "chess.js";
 import { recordAttempt } from "@/actions/puzzles";
-import MiniBoard from "@/components/games/mini-board";
-import PromotionBox from "@/components/popup/promotion-box";
+import ChessBoard from "@/components/board/chess-board";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { getMoveSound, playSound } from "@/lib/sounds";
 
 const REPLY_DELAY = 600;
 
@@ -16,6 +15,12 @@ const toMove = (uci: string) => ({
   to: uci.slice(2, 4),
   promotion: uci[4],
 });
+
+const after = (fen: string, moves: string[]) => {
+  const chess = new Chess(fen);
+  moves.forEach((move) => chess.move(toMove(move)));
+  return chess;
+};
 
 export default function PuzzleSolver({
   id,
@@ -30,30 +35,34 @@ export default function PuzzleSolver({
 }) {
   const [step, setStep] = useState(0);
   const [mate, setMate] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Square | null>(null);
-  const [promoting, setPromoting] = useState<[Square, Square] | null>(null);
+  const [viewPly, setViewPly] = useState<number | null>(null);
+  const [hint, setHint] = useState<{ step: number; square: string } | null>(
+    null,
+  );
   const [wrong, setWrong] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const color = new Chess(fen).turn() === "w" ? "b" : "w";
-  const played = mate ? [...moves.slice(0, step), mate] : moves.slice(0, step);
-  const chess = new Chess(fen);
-  played.forEach((move) => chess.move(toMove(move)));
-
+  const played = useMemo(
+    () => (mate ? [...moves.slice(0, step), mate] : moves.slice(0, step)),
+    [moves, step, mate],
+  );
+  const ply = viewPly ?? played.length;
+  const isLive = ply === played.length;
   const solved = mate !== null || step === moves.length;
   const opponentToMove = !solved && step % 2 === 0;
-  const targets: string[] = selected
-    ? chess.moves({ square: selected, verbose: true }).map((move) => move.to)
-    : [];
-  const last = played.length > 0 ? toMove(played[played.length - 1]) : null;
-  const flipped = color === "b";
 
   useEffect(() => {
     if (!opponentToMove) return;
 
-    const timer = setTimeout(() => setStep(step + 1), REPLY_DELAY);
+    const timer = setTimeout(() => {
+      const chess = after(fen, moves.slice(0, step));
+      playSound(getMoveSound(chess.move(toMove(moves[step])).san));
+      setStep(step + 1);
+    }, REPLY_DELAY);
+
     return () => clearTimeout(timer);
-  }, [opponentToMove, step]);
+  }, [opponentToMove, step, fen, moves]);
 
   const fail = () => {
     if (!failed) void recordAttempt(id, false);
@@ -61,45 +70,32 @@ export default function PuzzleSolver({
   };
 
   const succeed = () => {
+    playSound("solved");
     if (!failed) void recordAttempt(id, true);
   };
 
-  const tryMove = (from: Square, to: Square, promotion = "") => {
-    const uci = `${from}${to}${promotion}`;
-    const next = new Chess(chess.fen());
-    next.move(toMove(uci));
-
+  const tryMove = (uci: string) => {
+    const chess = after(fen, played);
+    const { san } = chess.move(toMove(uci));
     const expected = uci === moves[step];
-    setSelected(null);
-    setPromoting(null);
-    setWrong(!expected && !next.isCheckmate());
+    setWrong(!expected && !chess.isCheckmate());
 
     if (expected) {
       setStep(step + 1);
       if (step + 1 === moves.length) succeed();
-    } else if (next.isCheckmate()) {
+      else playSound(getMoveSound(san));
+    } else if (chess.isCheckmate()) {
       setMate(uci);
       succeed();
     } else {
+      playSound("wrong");
       fail();
     }
   };
 
-  const select = (square: Square) => {
-    if (solved || opponentToMove || promoting) return;
-
-    if (selected && targets.includes(square)) {
-      const isPawn = chess.get(selected)?.type === "p";
-      if (isPawn && /[18]$/.test(square)) setPromoting([selected, square]);
-      else tryMove(selected, square);
-      return;
-    }
-
-    setSelected(chess.get(square)?.color === color ? square : null);
-  };
-
-  const hint = () => {
-    setSelected(moves[step].slice(0, 2) as Square);
+  const showHint = () => {
+    setViewPly(null);
+    setHint({ step, square: moves[step].slice(0, 2) });
     fail();
   };
 
@@ -109,46 +105,22 @@ export default function PuzzleSolver({
     return `${color === "w" ? "White" : "Black"} to move`;
   };
 
-  const squares = Array.from({ length: 64 }, (_, i) => {
-    const index = flipped ? 63 - i : i;
-    return `${"abcdefgh"[index % 8]}${8 - Math.floor(index / 8)}` as Square;
-  });
-
   return (
-    <div className="flex flex-col gap-3">
-      <div className="relative -mx-4 md:mx-0">
-        <MiniBoard board={chess.board()} flipped={flipped} />
+    <div className="-mx-4 flex flex-col gap-2 md:mx-0">
+      <ChessBoard
+        startFen={fen}
+        moves={played}
+        ply={ply}
+        onPlyChange={(target) =>
+          setViewPly(target === played.length ? null : target)
+        }
+        onMove={tryMove}
+        movable={isLive && !solved && !opponentToMove}
+        flipped={color === "b"}
+        hint={isLive && hint?.step === step ? hint.square : undefined}
+      />
 
-        <div className="absolute inset-0 grid grid-cols-8 grid-rows-8">
-          {squares.map((square) => (
-            <button
-              key={square}
-              type="button"
-              aria-label={square}
-              onClick={() => select(square)}
-              className={cn(
-                "square touch-manipulation",
-                (last?.from === square || last?.to === square) && "last-move",
-                selected === square && "ring-4 ring-inset ring-yellow-400",
-                targets.includes(square) &&
-                  (chess.get(square) ? "attacking" : "highlight"),
-              )}
-            />
-          ))}
-        </div>
-
-        {promoting && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/40">
-            <PromotionBox
-              color={color}
-              onSelect={(option) => tryMove(...promoting, option)}
-              onCancel={() => setPromoting(null)}
-            />
-          </div>
-        )}
-      </div>
-
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 px-4 md:px-0">
         <p aria-live="polite" className="font-semibold">
           {message()}
         </p>
@@ -156,7 +128,7 @@ export default function PuzzleSolver({
           <Button
             variant="outline"
             disabled={solved || opponentToMove}
-            onClick={hint}
+            onClick={showHint}
           >
             Hint
           </Button>

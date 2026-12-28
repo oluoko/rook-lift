@@ -2,6 +2,7 @@ import { commitMove, openPromotion } from "@/actions/game";
 import { useBoardContext } from "@/context/board-context";
 import arbiter from "@/lib/arbiter";
 import { getStatus, replay } from "@/lib/engine/game";
+import { getMoveSound, playSound } from "@/lib/sounds";
 
 import type {
   GameAction,
@@ -55,13 +56,17 @@ export function useMakeMove() {
 
     const chess = replay([...boardState.position, newPosition]);
     const history = chess.history();
+    const notation = history[history.length - 1];
+    const status = getStatus(chess);
+
+    playSound(status === "ongoing" ? getMoveSound(notation) : "game-end");
 
     dispatch(
       commitMove({
         newPosition,
-        notation: history[history.length - 1],
+        notation,
         castlingDirections: rights,
-        status: getStatus(chess),
+        status,
       }),
     );
   };
