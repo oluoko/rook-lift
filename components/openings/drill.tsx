@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { recordReview } from "@/actions/repertoire";
-import Explain from "@/components/ai/explain";
 import ChessBoard from "@/components/board/chess-board";
+import CoachCard from "@/components/coach/coach-card";
+import { useMistakeCoach, useMoveNotes } from "@/components/coach/use-coach";
 import { formatMoves, uciToSan } from "@/components/openings/groups";
 import { INTERVALS } from "@/components/openings/status";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -33,6 +34,8 @@ export default function Drill({
   const [failed, setFailed] = useState(false);
   const [wrong, setWrong] = useState(false);
   const [sans] = useState(() => uciToSan(moves.join(" ")));
+  const coach = useMoveNotes(undefined, moves, true);
+  const { mistake, explain } = useMistakeCoach();
 
   const done = step === moves.length;
   const myTurn = !done && step % 2 === (color === "w" ? 0 : 1);
@@ -68,6 +71,11 @@ export default function Drill({
     playSound("wrong");
     setWrong(true);
     setFailed(true);
+    void explain({
+      moves: moves.slice(0, step),
+      attempted: uci,
+      expected: moves[step],
+    });
   };
 
   const feedback = () => {
@@ -180,7 +188,32 @@ export default function Drill({
         </Link>
       </div>
 
-      <Explain request={{ moves: moves.slice(0, ply) }} />
+      {wrong && mistake?.at === step && (
+        <CoachCard title="Why not that move?" text={mistake.text} />
+      )}
+
+      {(learning || done) && coach.notes?.[ply - 1] && (
+        <CoachCard
+          title={`About ${sans[ply - 1]}`}
+          text={coach.notes[ply - 1]}
+        />
+      )}
+
+      {learning && myTurn && isLive && coach.notes?.[step] && (
+        <CoachCard
+          title={`Your reply: ${sans[step]}`}
+          text={coach.notes[step]}
+        />
+      )}
+
+      {!coach.notes && coach.status && (
+        <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
+          <p>{coach.status}</p>
+          <Button variant="outline" size="sm" onClick={coach.retry}>
+            Retry
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

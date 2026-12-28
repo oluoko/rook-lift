@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Chess } from "chess.js";
 import { recordAttempt } from "@/actions/puzzles";
 import ChessBoard from "@/components/board/chess-board";
+import CoachCard from "@/components/coach/coach-card";
+import { useMistakeCoach, useMoveNotes } from "@/components/coach/use-coach";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { getMoveSound, playSound } from "@/lib/sounds";
 
@@ -43,6 +45,7 @@ export default function PuzzleSolver({
   const [failed, setFailed] = useState(false);
 
   const color = new Chess(fen).turn() === "w" ? "b" : "w";
+  const { mistake, explain } = useMistakeCoach();
   const played = useMemo(
     () => (mate ? [...moves.slice(0, step), mate] : moves.slice(0, step)),
     [moves, step, mate],
@@ -51,6 +54,7 @@ export default function PuzzleSolver({
   const isLive = ply === played.length;
   const solved = mate !== null || step === moves.length;
   const opponentToMove = !solved && step % 2 === 0;
+  const coach = useMoveNotes(fen, moves, solved);
 
   useEffect(() => {
     if (!opponentToMove) return;
@@ -90,6 +94,7 @@ export default function PuzzleSolver({
     } else {
       playSound("wrong");
       fail();
+      void explain({ startFen: fen, moves: played, attempted: uci });
     }
   };
 
@@ -142,6 +147,22 @@ export default function PuzzleSolver({
             {solved ? "Next puzzle" : "Skip"}
           </Link>
         </div>
+      </div>
+
+      <div className="flex flex-col gap-2 px-4 md:px-0">
+        {wrong && !solved && mistake?.at === played.length && (
+          <CoachCard title="Why that doesn't work" text={mistake.text} />
+        )}
+        {solved && coach.notes?.[ply - 1] && (
+          <CoachCard title="About this move" text={coach.notes[ply - 1]} />
+        )}
+        {solved && (
+          <p className="text-sm text-muted-foreground">
+            {coach.notes
+              ? "Step back through the moves to read why each one works."
+              : coach.status}
+          </p>
+        )}
       </div>
     </div>
   );
