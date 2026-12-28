@@ -2,7 +2,7 @@ import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
 import prisma from "../lib/db";
 
-const LIMIT = 20000;
+const LIMIT = 70000;
 const BATCH = 1000;
 
 type Row = {
