@@ -62,6 +62,16 @@ export type Puzzle = Prisma.PuzzleModel
  */
 export type PuzzleAttempt = Prisma.PuzzleAttemptModel
 /**
+ * Model RepertoireLine
+ * 
+ */
+export type RepertoireLine = Prisma.RepertoireLineModel
+/**
+ * Model Explanation
+ * 
+ */
+export type Explanation = Prisma.ExplanationModel
+/**
  * Model Testimonial
  * 
  */

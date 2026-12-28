@@ -16,3 +16,5 @@ permissions:
     skills: false
   prisma:
     skills: false
+  protobufjs:
+    build: true

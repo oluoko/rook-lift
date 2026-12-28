@@ -241,6 +241,7 @@ export type UserWhereInput = {
   testimonial?: Prisma.XOR<Prisma.TestimonialNullableScalarRelationFilter, Prisma.TestimonialWhereInput> | null
   games?: Prisma.GameListRelationFilter
   puzzleAttempts?: Prisma.PuzzleAttemptListRelationFilter
+  repertoireLines?: Prisma.RepertoireLineListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
 }
@@ -261,6 +262,7 @@ export type UserOrderByWithRelationInput = {
   testimonial?: Prisma.TestimonialOrderByWithRelationInput
   games?: Prisma.GameOrderByRelationAggregateInput
   puzzleAttempts?: Prisma.PuzzleAttemptOrderByRelationAggregateInput
+  repertoireLines?: Prisma.RepertoireLineOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
 }
@@ -284,6 +286,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   testimonial?: Prisma.XOR<Prisma.TestimonialNullableScalarRelationFilter, Prisma.TestimonialWhereInput> | null
   games?: Prisma.GameListRelationFilter
   puzzleAttempts?: Prisma.PuzzleAttemptListRelationFilter
+  repertoireLines?: Prisma.RepertoireLineListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
 }, "id" | "email">
@@ -340,6 +343,7 @@ export type UserCreateInput = {
   testimonial?: Prisma.TestimonialCreateNestedOneWithoutUserInput
   games?: Prisma.GameCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
 }
@@ -360,6 +364,7 @@ export type UserUncheckedCreateInput = {
   testimonial?: Prisma.TestimonialUncheckedCreateNestedOneWithoutUserInput
   games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
 }
@@ -380,6 +385,7 @@ export type UserUpdateInput = {
   testimonial?: Prisma.TestimonialUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
 }
@@ -400,6 +406,7 @@ export type UserUncheckedUpdateInput = {
   testimonial?: Prisma.TestimonialUncheckedUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -555,6 +562,20 @@ export type UserUpdateOneRequiredWithoutPuzzleAttemptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPuzzleAttemptsInput, Prisma.UserUpdateWithoutPuzzleAttemptsInput>, Prisma.UserUncheckedUpdateWithoutPuzzleAttemptsInput>
 }
 
+export type UserCreateNestedOneWithoutRepertoireLinesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRepertoireLinesInput, Prisma.UserUncheckedCreateWithoutRepertoireLinesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRepertoireLinesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRepertoireLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRepertoireLinesInput, Prisma.UserUncheckedCreateWithoutRepertoireLinesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRepertoireLinesInput
+  upsert?: Prisma.UserUpsertWithoutRepertoireLinesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRepertoireLinesInput, Prisma.UserUpdateWithoutRepertoireLinesInput>, Prisma.UserUncheckedUpdateWithoutRepertoireLinesInput>
+}
+
 export type UserCreateNestedOneWithoutTestimonialInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTestimonialInput, Prisma.UserUncheckedCreateWithoutTestimonialInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTestimonialInput
@@ -612,6 +633,7 @@ export type UserCreateWithoutGamesInput = {
   banExpires?: Date | string | null
   testimonial?: Prisma.TestimonialCreateNestedOneWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
 }
@@ -631,6 +653,7 @@ export type UserUncheckedCreateWithoutGamesInput = {
   banExpires?: Date | string | null
   testimonial?: Prisma.TestimonialUncheckedCreateNestedOneWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
 }
@@ -666,6 +689,7 @@ export type UserUpdateWithoutGamesInput = {
   banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   testimonial?: Prisma.TestimonialUpdateOneWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
 }
@@ -685,6 +709,7 @@ export type UserUncheckedUpdateWithoutGamesInput = {
   banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   testimonial?: Prisma.TestimonialUncheckedUpdateOneWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -704,6 +729,7 @@ export type UserCreateWithoutPuzzleAttemptsInput = {
   banExpires?: Date | string | null
   testimonial?: Prisma.TestimonialCreateNestedOneWithoutUserInput
   games?: Prisma.GameCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
 }
@@ -723,6 +749,7 @@ export type UserUncheckedCreateWithoutPuzzleAttemptsInput = {
   banExpires?: Date | string | null
   testimonial?: Prisma.TestimonialUncheckedCreateNestedOneWithoutUserInput
   games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
 }
@@ -758,6 +785,7 @@ export type UserUpdateWithoutPuzzleAttemptsInput = {
   banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   testimonial?: Prisma.TestimonialUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
 }
@@ -777,6 +805,103 @@ export type UserUncheckedUpdateWithoutPuzzleAttemptsInput = {
   banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   testimonial?: Prisma.TestimonialUncheckedUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRepertoireLinesInput = {
+  id?: string
+  createdAt: Date | string
+  updatedAt: Date | string
+  name: string
+  email: string
+  emailVerified: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  role?: $Enums.UserRole
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  testimonial?: Prisma.TestimonialCreateNestedOneWithoutUserInput
+  games?: Prisma.GameCreateNestedManyWithoutUserInput
+  puzzleAttempts?: Prisma.PuzzleAttemptCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRepertoireLinesInput = {
+  id?: string
+  createdAt: Date | string
+  updatedAt: Date | string
+  name: string
+  email: string
+  emailVerified: boolean
+  image?: string | null
+  phoneNumber?: string | null
+  role?: $Enums.UserRole
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  testimonial?: Prisma.TestimonialUncheckedCreateNestedOneWithoutUserInput
+  games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
+  puzzleAttempts?: Prisma.PuzzleAttemptUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRepertoireLinesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRepertoireLinesInput, Prisma.UserUncheckedCreateWithoutRepertoireLinesInput>
+}
+
+export type UserUpsertWithoutRepertoireLinesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRepertoireLinesInput, Prisma.UserUncheckedUpdateWithoutRepertoireLinesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRepertoireLinesInput, Prisma.UserUncheckedCreateWithoutRepertoireLinesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRepertoireLinesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRepertoireLinesInput, Prisma.UserUncheckedUpdateWithoutRepertoireLinesInput>
+}
+
+export type UserUpdateWithoutRepertoireLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testimonial?: Prisma.TestimonialUpdateOneWithoutUserNestedInput
+  games?: Prisma.GameUpdateManyWithoutUserNestedInput
+  puzzleAttempts?: Prisma.PuzzleAttemptUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRepertoireLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  testimonial?: Prisma.TestimonialUncheckedUpdateOneWithoutUserNestedInput
+  games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
+  puzzleAttempts?: Prisma.PuzzleAttemptUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -796,6 +921,7 @@ export type UserCreateWithoutTestimonialInput = {
   banExpires?: Date | string | null
   games?: Prisma.GameCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
 }
@@ -815,6 +941,7 @@ export type UserUncheckedCreateWithoutTestimonialInput = {
   banExpires?: Date | string | null
   games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
 }
@@ -850,6 +977,7 @@ export type UserUpdateWithoutTestimonialInput = {
   banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   games?: Prisma.GameUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
 }
@@ -869,6 +997,7 @@ export type UserUncheckedUpdateWithoutTestimonialInput = {
   banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -889,6 +1018,7 @@ export type UserCreateWithoutSessionsInput = {
   testimonial?: Prisma.TestimonialCreateNestedOneWithoutUserInput
   games?: Prisma.GameCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
 }
 
@@ -908,6 +1038,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   testimonial?: Prisma.TestimonialUncheckedCreateNestedOneWithoutUserInput
   games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -943,6 +1074,7 @@ export type UserUpdateWithoutSessionsInput = {
   testimonial?: Prisma.TestimonialUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
 }
 
@@ -962,6 +1094,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   testimonial?: Prisma.TestimonialUncheckedUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -981,6 +1114,7 @@ export type UserCreateWithoutAccountsInput = {
   testimonial?: Prisma.TestimonialCreateNestedOneWithoutUserInput
   games?: Prisma.GameCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
@@ -1000,6 +1134,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   testimonial?: Prisma.TestimonialUncheckedCreateNestedOneWithoutUserInput
   games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedCreateNestedManyWithoutUserInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1035,6 +1170,7 @@ export type UserUpdateWithoutAccountsInput = {
   testimonial?: Prisma.TestimonialUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
@@ -1054,6 +1190,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   testimonial?: Prisma.TestimonialUncheckedUpdateOneWithoutUserNestedInput
   games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
   puzzleAttempts?: Prisma.PuzzleAttemptUncheckedUpdateManyWithoutUserNestedInput
+  repertoireLines?: Prisma.RepertoireLineUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1065,6 +1202,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
 export type UserCountOutputType = {
   games: number
   puzzleAttempts: number
+  repertoireLines: number
   sessions: number
   accounts: number
 }
@@ -1072,6 +1210,7 @@ export type UserCountOutputType = {
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   games?: boolean | UserCountOutputTypeCountGamesArgs
   puzzleAttempts?: boolean | UserCountOutputTypeCountPuzzleAttemptsArgs
+  repertoireLines?: boolean | UserCountOutputTypeCountRepertoireLinesArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
 }
@@ -1098,6 +1237,13 @@ export type UserCountOutputTypeCountGamesArgs<ExtArgs extends runtime.Types.Exte
  */
 export type UserCountOutputTypeCountPuzzleAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PuzzleAttemptWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRepertoireLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RepertoireLineWhereInput
 }
 
 /**
@@ -1131,6 +1277,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   testimonial?: boolean | Prisma.User$testimonialArgs<ExtArgs>
   games?: boolean | Prisma.User$gamesArgs<ExtArgs>
   puzzleAttempts?: boolean | Prisma.User$puzzleAttemptsArgs<ExtArgs>
+  repertoireLines?: boolean | Prisma.User$repertoireLinesArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1186,6 +1333,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   testimonial?: boolean | Prisma.User$testimonialArgs<ExtArgs>
   games?: boolean | Prisma.User$gamesArgs<ExtArgs>
   puzzleAttempts?: boolean | Prisma.User$puzzleAttemptsArgs<ExtArgs>
+  repertoireLines?: boolean | Prisma.User$repertoireLinesArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1199,6 +1347,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     testimonial: Prisma.$TestimonialPayload<ExtArgs> | null
     games: Prisma.$GamePayload<ExtArgs>[]
     puzzleAttempts: Prisma.$PuzzleAttemptPayload<ExtArgs>[]
+    repertoireLines: Prisma.$RepertoireLinePayload<ExtArgs>[]
     sessions: Prisma.$SessionPayload<ExtArgs>[]
     accounts: Prisma.$AccountPayload<ExtArgs>[]
   }
@@ -1612,6 +1761,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   testimonial<T extends Prisma.User$testimonialArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$testimonialArgs<ExtArgs>>): Prisma.Prisma__TestimonialClient<runtime.Types.Result.GetResult<Prisma.$TestimonialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   games<T extends Prisma.User$gamesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$gamesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   puzzleAttempts<T extends Prisma.User$puzzleAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$puzzleAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PuzzleAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  repertoireLines<T extends Prisma.User$repertoireLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$repertoireLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepertoireLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2112,6 +2262,30 @@ export type User$puzzleAttemptsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PuzzleAttemptScalarFieldEnum | Prisma.PuzzleAttemptScalarFieldEnum[]
+}
+
+/**
+ * User.repertoireLines
+ */
+export type User$repertoireLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepertoireLine
+   */
+  select?: Prisma.RepertoireLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RepertoireLine
+   */
+  omit?: Prisma.RepertoireLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepertoireLineInclude<ExtArgs> | null
+  where?: Prisma.RepertoireLineWhereInput
+  orderBy?: Prisma.RepertoireLineOrderByWithRelationInput | Prisma.RepertoireLineOrderByWithRelationInput[]
+  cursor?: Prisma.RepertoireLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RepertoireLineScalarFieldEnum | Prisma.RepertoireLineScalarFieldEnum[]
 }
 
 /**

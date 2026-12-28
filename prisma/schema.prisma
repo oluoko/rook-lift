@@ -40,6 +40,7 @@ model User {
 
     games Game[]
     puzzleAttempts PuzzleAttempt[]
+    repertoireLines RepertoireLine[]
 
     sessions Session[]
     accounts Account[]
@@ -90,6 +91,34 @@ model PuzzleAttempt {
 
   @@unique([userId, puzzleId])
   @@map("puzzle_attempts")
+}
+
+model RepertoireLine {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  name  String
+  color String
+  moves String
+  box   Int      @default(0)
+  dueAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, color, moves])
+  @@index([userId, dueAt])
+  @@map("repertoire_lines")
+}
+
+model Explanation {
+  key       String   @id
+  createdAt DateTime @default(now())
+  text      String
+  userId    String
+
+  @@index([userId, createdAt])
+  @@map("explanations")
 }
 
 model Testimonial {

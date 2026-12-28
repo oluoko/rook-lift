@@ -401,6 +401,8 @@ export const ModelName = {
   Game: 'Game',
   Puzzle: 'Puzzle',
   PuzzleAttempt: 'PuzzleAttempt',
+  RepertoireLine: 'RepertoireLine',
+  Explanation: 'Explanation',
   Testimonial: 'Testimonial',
   Session: 'Session',
   Account: 'Account',
@@ -421,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "game" | "puzzle" | "puzzleAttempt" | "testimonial" | "session" | "account" | "verification" | "dBConstants"
+    modelProps: "user" | "game" | "puzzle" | "puzzleAttempt" | "repertoireLine" | "explanation" | "testimonial" | "session" | "account" | "verification" | "dBConstants"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -718,6 +720,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PuzzleAttemptCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PuzzleAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
+    RepertoireLine: {
+      payload: Prisma.$RepertoireLinePayload<ExtArgs>
+      fields: Prisma.RepertoireLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RepertoireLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RepertoireLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>
+        }
+        findFirst: {
+          args: Prisma.RepertoireLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RepertoireLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>
+        }
+        findMany: {
+          args: Prisma.RepertoireLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>[]
+        }
+        create: {
+          args: Prisma.RepertoireLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>
+        }
+        createMany: {
+          args: Prisma.RepertoireLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RepertoireLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>[]
+        }
+        delete: {
+          args: Prisma.RepertoireLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>
+        }
+        update: {
+          args: Prisma.RepertoireLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.RepertoireLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RepertoireLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RepertoireLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.RepertoireLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RepertoireLinePayload>
+        }
+        aggregate: {
+          args: Prisma.RepertoireLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRepertoireLine>
+        }
+        groupBy: {
+          args: Prisma.RepertoireLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RepertoireLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RepertoireLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RepertoireLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    Explanation: {
+      payload: Prisma.$ExplanationPayload<ExtArgs>
+      fields: Prisma.ExplanationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExplanationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExplanationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>
+        }
+        findFirst: {
+          args: Prisma.ExplanationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExplanationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>
+        }
+        findMany: {
+          args: Prisma.ExplanationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>[]
+        }
+        create: {
+          args: Prisma.ExplanationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>
+        }
+        createMany: {
+          args: Prisma.ExplanationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExplanationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>[]
+        }
+        delete: {
+          args: Prisma.ExplanationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>
+        }
+        update: {
+          args: Prisma.ExplanationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExplanationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExplanationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExplanationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExplanationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExplanationPayload>
+        }
+        aggregate: {
+          args: Prisma.ExplanationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExplanation>
+        }
+        groupBy: {
+          args: Prisma.ExplanationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExplanationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExplanationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExplanationCountAggregateOutputType> | number
         }
       }
     }
@@ -1184,6 +1334,30 @@ export const PuzzleAttemptScalarFieldEnum = {
 export type PuzzleAttemptScalarFieldEnum = (typeof PuzzleAttemptScalarFieldEnum)[keyof typeof PuzzleAttemptScalarFieldEnum]
 
 
+export const RepertoireLineScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  name: 'name',
+  color: 'color',
+  moves: 'moves',
+  box: 'box',
+  dueAt: 'dueAt',
+  userId: 'userId'
+} as const
+
+export type RepertoireLineScalarFieldEnum = (typeof RepertoireLineScalarFieldEnum)[keyof typeof RepertoireLineScalarFieldEnum]
+
+
+export const ExplanationScalarFieldEnum = {
+  key: 'key',
+  createdAt: 'createdAt',
+  text: 'text',
+  userId: 'userId'
+} as const
+
+export type ExplanationScalarFieldEnum = (typeof ExplanationScalarFieldEnum)[keyof typeof ExplanationScalarFieldEnum]
+
+
 export const TestimonialScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
@@ -1565,6 +1739,8 @@ export type GlobalOmitConfig = {
   game?: Prisma.GameOmit
   puzzle?: Prisma.PuzzleOmit
   puzzleAttempt?: Prisma.PuzzleAttemptOmit
+  repertoireLine?: Prisma.RepertoireLineOmit
+  explanation?: Prisma.ExplanationOmit
   testimonial?: Prisma.TestimonialOmit
   session?: Prisma.SessionOmit
   account?: Prisma.AccountOmit

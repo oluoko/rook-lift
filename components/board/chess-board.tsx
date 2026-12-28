@@ -1,6 +1,13 @@
 "use client";
 
-import { useMemo, useState, type PointerEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import { Chess, type Square as SquareName } from "chess.js";
 import {
   ArrowDownUp,
@@ -21,6 +28,7 @@ import { parseUciMove } from "@/lib/engine/uci";
 import { cn } from "@/lib/utils";
 
 const FILES = "abcdefgh";
+const TYPING = "input, textarea, select, [role=listbox], [role=combobox]";
 const VALUES: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
 type Drag = { from: SquareName; x: number; y: number; wasSelected: boolean };
@@ -184,6 +192,27 @@ export default function ChessBoard({
     { label: "Next move", Icon: ChevronRight, target: ply + 1 },
     { label: "Latest position", Icon: ChevronLast, target: moves.length },
   ];
+
+  const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (!onPlyChange || e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((e.target as HTMLElement).closest?.(TYPING)) return;
+
+    const target = {
+      ArrowLeft: ply - 1,
+      ArrowRight: ply + 1,
+      Home: 0,
+      End: moves.length,
+    }[e.key];
+    if (target === undefined) return;
+
+    e.preventDefault();
+    if (target >= 0 && target <= moves.length) onPlyChange(target);
+  });
+
+  useEffect(() => {
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <div className={cn("flex w-full flex-col", className)}>

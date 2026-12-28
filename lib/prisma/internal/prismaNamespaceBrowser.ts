@@ -55,6 +55,8 @@ export const ModelName = {
   Game: 'Game',
   Puzzle: 'Puzzle',
   PuzzleAttempt: 'PuzzleAttempt',
+  RepertoireLine: 'RepertoireLine',
+  Explanation: 'Explanation',
   Testimonial: 'Testimonial',
   Session: 'Session',
   Account: 'Account',
@@ -130,6 +132,30 @@ export const PuzzleAttemptScalarFieldEnum = {
 } as const
 
 export type PuzzleAttemptScalarFieldEnum = (typeof PuzzleAttemptScalarFieldEnum)[keyof typeof PuzzleAttemptScalarFieldEnum]
+
+
+export const RepertoireLineScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  name: 'name',
+  color: 'color',
+  moves: 'moves',
+  box: 'box',
+  dueAt: 'dueAt',
+  userId: 'userId'
+} as const
+
+export type RepertoireLineScalarFieldEnum = (typeof RepertoireLineScalarFieldEnum)[keyof typeof RepertoireLineScalarFieldEnum]
+
+
+export const ExplanationScalarFieldEnum = {
+  key: 'key',
+  createdAt: 'createdAt',
+  text: 'text',
+  userId: 'userId'
+} as const
+
+export type ExplanationScalarFieldEnum = (typeof ExplanationScalarFieldEnum)[keyof typeof ExplanationScalarFieldEnum]
 
 
 export const TestimonialScalarFieldEnum = {

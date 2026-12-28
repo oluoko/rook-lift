@@ -15,6 +15,7 @@ export const env = createEnv({
     UPLOADTHING_TOKEN: z.string(),
     ARCJET_KEY: z.string(),
     RESEND_API_KEY: z.string(),
+    GEMINI_API_KEY: z.string(),
   },
 
   client: {
@@ -34,6 +35,7 @@ export const env = createEnv({
     UPLOADTHING_TOKEN: process.env.UPLOADTHING_TOKEN,
     ARCJET_KEY: process.env.ARCJET_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_CONTACT_EMAIL: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
     NEXT_PUBLIC_CONTACT_PHONE: process.env.NEXT_PUBLIC_CONTACT_PHONE,

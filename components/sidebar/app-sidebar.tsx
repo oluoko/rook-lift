@@ -4,12 +4,14 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpen,
   CircleHelp,
   History,
   Home,
   LayoutDashboard,
   LogIn,
   MessageSquareText,
+  Microscope,
   Puzzle,
   Star,
   UserRound,
@@ -32,6 +34,18 @@ const PUZZLES: SidebarItem = {
   href: "/puzzles",
   icon: Puzzle,
 };
+const OPENINGS: SidebarItem = {
+  id: "openings",
+  label: "Openings",
+  href: "/openings",
+  icon: BookOpen,
+};
+const ANALYSIS: SidebarItem = {
+  id: "analysis",
+  label: "Analysis",
+  href: "/analysis",
+  icon: Microscope,
+};
 const PROFILE: SidebarItem = {
   id: "profile",
   label: "Profile",
@@ -44,12 +58,12 @@ const RATE_US: SidebarItem = {
   href: "/rate-us",
   icon: Star,
 };
-// const FAQS: SidebarItem = {
-//   id: "faqs",
-//   label: "FAQs",
-//   href: "/faqs",
-//   icon: CircleHelp,
-// };
+const FAQS: SidebarItem = {
+  id: "faqs",
+  label: "FAQs",
+  href: "/faqs",
+  icon: CircleHelp,
+};
 const CONTACT: SidebarItem = {
   id: "contact",
   label: "Contact",
@@ -85,7 +99,8 @@ export function AppSidebar({ children }: { children: ReactNode }) {
   const items: SidebarItem[] = [
     HOME,
     PUZZLES,
-    ...(session ? [GAMES, RATE_US] : []),
+    ANALYSIS,
+    ...(session ? [OPENINGS, GAMES, RATE_US] : []),
     // FAQS,
     CONTACT,
     ...(isAdmin ? [ADMIN] : []),
