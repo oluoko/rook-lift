@@ -4,9 +4,9 @@ import { Chess } from "chess.js";
 import { revalidatePath } from "next/cache";
 import { getSession } from "@/actions/users";
 import { STARTER_LINES } from "@/components/openings/starter";
+import { INTERVALS } from "@/components/openings/status";
 import prisma from "@/lib/db";
 
-const INTERVALS = [0, 1, 3, 7, 14, 30];
 const DAY = 24 * 60 * 60 * 1000;
 const MAX_PLIES = 60;
 
@@ -19,6 +19,11 @@ const requireUser = async () => {
 const toUci = (moves: string[]) => {
   const chess = new Chess();
   return moves.map((move) => chess.move(move).lan).join(" ");
+};
+
+const refresh = () => {
+  revalidatePath("/openings");
+  revalidatePath("/openings/library");
 };
 
 export async function saveLine(name: string, color: string, moves: string[]) {
@@ -34,30 +39,40 @@ export async function saveLine(name: string, color: string, moves: string[]) {
     update: { name: title },
     create: { userId, color, moves: line, name: title },
   });
-  revalidatePath("/openings");
+  refresh();
   return true;
 }
 
-export async function addStarterLines() {
+export async function addLibraryLines(
+  color: string,
+  prefix: string,
+  name?: string,
+) {
   const userId = await requireUser();
+  const chosen = STARTER_LINES.filter(
+    ([side, title, moves]) =>
+      side === color &&
+      `${moves} `.startsWith(`${prefix} `) &&
+      (!name || title === name),
+  );
 
   await prisma.repertoireLine.createMany({
-    data: STARTER_LINES.map(([color, name, moves]) => ({
+    data: chosen.map(([side, title, moves]) => ({
       userId,
-      color,
-      name,
+      color: side,
+      name: title,
       moves: toUci(moves.split(" ")),
     })),
     skipDuplicates: true,
   });
-  revalidatePath("/openings");
+  refresh();
 }
 
 export async function deleteLine(id: string) {
   const userId = await requireUser();
 
   await prisma.repertoireLine.deleteMany({ where: { id, userId } });
-  revalidatePath("/openings");
+  refresh();
 }
 
 export async function recordReview(id: string, passed: boolean) {
@@ -65,7 +80,7 @@ export async function recordReview(id: string, passed: boolean) {
   const line = await prisma.repertoireLine.findFirst({
     where: { id, userId },
   });
-  if (!line) return;
+  if (!line || (passed && line.dueAt > new Date())) return;
 
   const box = passed ? Math.min(line.box + 1, INTERVALS.length - 1) : 0;
 

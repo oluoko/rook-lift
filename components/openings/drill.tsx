@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Eye, EyeOff, RotateCcw } from "lucide-react";
 import { recordReview } from "@/actions/repertoire";
-import ChessBoard from "@/components/board/chess-board";
 import Explain from "@/components/ai/explain";
+import ChessBoard from "@/components/board/chess-board";
+import { formatMoves, uciToSan } from "@/components/openings/groups";
+import { INTERVALS } from "@/components/openings/status";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { playSound } from "@/lib/sounds";
 
@@ -14,24 +17,27 @@ export default function Drill({
   id,
   color,
   moves,
-  isNew,
+  box,
+  isDue,
 }: {
   id: string;
   color: "w" | "b";
   moves: string[];
-  isNew: boolean;
+  box: number;
+  isDue: boolean;
 }) {
-  const [learning, setLearning] = useState(isNew);
+  const [initial] = useState({ box, isDue });
+  const [learning, setLearning] = useState(box === 0);
   const [step, setStep] = useState(0);
   const [viewPly, setViewPly] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
   const [wrong, setWrong] = useState(false);
+  const [sans] = useState(() => uciToSan(moves.join(" ")));
 
   const done = step === moves.length;
   const myTurn = !done && step % 2 === (color === "w" ? 0 : 1);
   const ply = viewPly ?? step;
   const isLive = ply === step;
-  const showAnswer = myTurn && isLive && (learning || wrong);
 
   const advance = () => {
     const next = step + 1;
@@ -64,17 +70,54 @@ export default function Drill({
     setFailed(true);
   };
 
-  const message = () => {
+  const feedback = () => {
+    if (done && learning)
+      return ["Line complete", "Now play it again from memory."];
+    if (done && failed)
+      return [
+        "Finished, with slips",
+        "This line stays in your queue. Try once more.",
+      ];
     if (done) {
-      if (learning) return "Line complete. Now try it from memory.";
-      return failed ? "Finished. It'll come up again today." : "Perfect!";
+      const days = INTERVALS[Math.min(initial.box + 1, INTERVALS.length - 1)];
+      return [
+        "Clean run!",
+        initial.isDue
+          ? `See it again in ${days} ${days === 1 ? "day" : "days"}.`
+          : "Extra practice. Your review date stays the same.",
+      ];
     }
-    if (wrong) return "Not your repertoire move. Follow the arrow.";
-    return learning ? "Play the move shown" : "Play your move";
+    if (wrong)
+      return [
+        "Not this line",
+        `The move here is ${sans[step]}. Play it to continue.`,
+      ];
+    if (!myTurn) return ["Watch the reply", "Think about what it threatens."];
+    if (learning)
+      return [
+        `Play ${sans[step]}`,
+        "Follow the arrow and notice what the move does.",
+      ];
+    return ["Your move", "What does your repertoire play here?"];
   };
 
+  const [title, detail] = feedback();
+
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        <span>{learning ? "Learning" : "Testing"}</span>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+          <div
+            className="h-full bg-emerald-500 transition-[width]"
+            style={{ width: `${(step / moves.length) * 100}%` }}
+          />
+        </div>
+        <span className="tabular-nums">
+          {step}/{moves.length}
+        </span>
+      </div>
+
       <div className="-mx-4 md:mx-0">
         <ChessBoard
           moves={moves.slice(0, step)}
@@ -83,31 +126,61 @@ export default function Drill({
           onMove={onMove}
           movable={myTurn && isLive}
           flipped={color === "b"}
-          suggestion={showAnswer ? moves[step] : undefined}
+          suggestion={
+            myTurn && isLive && (learning || wrong) ? moves[step] : undefined
+          }
         />
       </div>
 
-      <p aria-live="polite" className="font-semibold">
-        {message()}
-      </p>
-
-      <Explain request={{ moves: moves.slice(0, ply) }} />
+      <div aria-live="polite" className="rounded-xl border bg-card p-3">
+        <p className="font-semibold">{title}</p>
+        <p className="text-sm text-muted-foreground">{detail}</p>
+        {step > 0 && (
+          <p className="pt-2 text-sm">{formatMoves(sans.slice(0, step))}</p>
+        )}
+      </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => restart(true)}>
-          Learn
-        </Button>
-        <Button variant="outline" onClick={() => restart(false)}>
-          Test me
-        </Button>
+        {done ? (
+          <>
+            <Button onClick={() => restart(false)}>
+              <EyeOff />
+              {learning ? "Test me now" : "Test again"}
+            </Button>
+            <Button variant="outline" onClick={() => restart(true)}>
+              <Eye />
+              Walk through it
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button variant="outline" onClick={() => restart(!learning)}>
+              {learning ? <EyeOff /> : <Eye />}
+              {learning ? "Hide the arrows" : "Show me the line"}
+            </Button>
+            <Button
+              variant="outline"
+              disabled={step === 0}
+              onClick={() => restart(learning)}
+            >
+              <RotateCcw />
+              Start over
+            </Button>
+          </>
+        )}
         <Link
           href={`/openings/practice?skip=${id}`}
           prefetch={false}
-          className={buttonVariants()}
+          className={buttonVariants({
+            variant: done && !learning ? "default" : "outline",
+          })}
         >
-          Next due line
+          Next line
+          <ArrowRight />
         </Link>
       </div>
+
+      <Explain request={{ moves: moves.slice(0, ply) }} />
     </div>
   );
 }
