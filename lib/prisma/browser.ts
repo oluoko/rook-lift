@@ -28,6 +28,16 @@ export type User = Prisma.UserModel
  */
 export type Game = Prisma.GameModel
 /**
+ * Model Puzzle
+ * 
+ */
+export type Puzzle = Prisma.PuzzleModel
+/**
+ * Model PuzzleAttempt
+ * 
+ */
+export type PuzzleAttempt = Prisma.PuzzleAttemptModel
+/**
  * Model Testimonial
  * 
  */

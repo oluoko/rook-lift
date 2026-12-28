@@ -53,6 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Game: 'Game',
+  Puzzle: 'Puzzle',
+  PuzzleAttempt: 'PuzzleAttempt',
   Testimonial: 'Testimonial',
   Session: 'Session',
   Account: 'Account',
@@ -106,6 +108,28 @@ export const GameScalarFieldEnum = {
 } as const
 
 export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
+
+
+export const PuzzleScalarFieldEnum = {
+  id: 'id',
+  fen: 'fen',
+  moves: 'moves',
+  rating: 'rating',
+  themes: 'themes'
+} as const
+
+export type PuzzleScalarFieldEnum = (typeof PuzzleScalarFieldEnum)[keyof typeof PuzzleScalarFieldEnum]
+
+
+export const PuzzleAttemptScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  solved: 'solved',
+  userId: 'userId',
+  puzzleId: 'puzzleId'
+} as const
+
+export type PuzzleAttemptScalarFieldEnum = (typeof PuzzleAttemptScalarFieldEnum)[keyof typeof PuzzleAttemptScalarFieldEnum]
 
 
 export const TestimonialScalarFieldEnum = {

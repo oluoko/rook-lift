@@ -399,6 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Game: 'Game',
+  Puzzle: 'Puzzle',
+  PuzzleAttempt: 'PuzzleAttempt',
   Testimonial: 'Testimonial',
   Session: 'Session',
   Account: 'Account',
@@ -419,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "game" | "testimonial" | "session" | "account" | "verification" | "dBConstants"
+    modelProps: "user" | "game" | "puzzle" | "puzzleAttempt" | "testimonial" | "session" | "account" | "verification" | "dBConstants"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -568,6 +570,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GameCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GameCountAggregateOutputType> | number
+        }
+      }
+    }
+    Puzzle: {
+      payload: Prisma.$PuzzlePayload<ExtArgs>
+      fields: Prisma.PuzzleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PuzzleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PuzzleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>
+        }
+        findFirst: {
+          args: Prisma.PuzzleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PuzzleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>
+        }
+        findMany: {
+          args: Prisma.PuzzleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>[]
+        }
+        create: {
+          args: Prisma.PuzzleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>
+        }
+        createMany: {
+          args: Prisma.PuzzleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PuzzleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>[]
+        }
+        delete: {
+          args: Prisma.PuzzleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>
+        }
+        update: {
+          args: Prisma.PuzzleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>
+        }
+        deleteMany: {
+          args: Prisma.PuzzleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PuzzleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PuzzleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>[]
+        }
+        upsert: {
+          args: Prisma.PuzzleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzlePayload>
+        }
+        aggregate: {
+          args: Prisma.PuzzleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePuzzle>
+        }
+        groupBy: {
+          args: Prisma.PuzzleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PuzzleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PuzzleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PuzzleCountAggregateOutputType> | number
+        }
+      }
+    }
+    PuzzleAttempt: {
+      payload: Prisma.$PuzzleAttemptPayload<ExtArgs>
+      fields: Prisma.PuzzleAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PuzzleAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PuzzleAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.PuzzleAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PuzzleAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.PuzzleAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.PuzzleAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.PuzzleAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PuzzleAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.PuzzleAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>
+        }
+        update: {
+          args: Prisma.PuzzleAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.PuzzleAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PuzzleAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PuzzleAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.PuzzleAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuzzleAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.PuzzleAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePuzzleAttempt>
+        }
+        groupBy: {
+          args: Prisma.PuzzleAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PuzzleAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PuzzleAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PuzzleAttemptCountAggregateOutputType> | number
         }
       }
     }
@@ -1012,6 +1162,28 @@ export const GameScalarFieldEnum = {
 export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
 
 
+export const PuzzleScalarFieldEnum = {
+  id: 'id',
+  fen: 'fen',
+  moves: 'moves',
+  rating: 'rating',
+  themes: 'themes'
+} as const
+
+export type PuzzleScalarFieldEnum = (typeof PuzzleScalarFieldEnum)[keyof typeof PuzzleScalarFieldEnum]
+
+
+export const PuzzleAttemptScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  solved: 'solved',
+  userId: 'userId',
+  puzzleId: 'puzzleId'
+} as const
+
+export type PuzzleAttemptScalarFieldEnum = (typeof PuzzleAttemptScalarFieldEnum)[keyof typeof PuzzleAttemptScalarFieldEnum]
+
+
 export const TestimonialScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
@@ -1391,6 +1563,8 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   game?: Prisma.GameOmit
+  puzzle?: Prisma.PuzzleOmit
+  puzzleAttempt?: Prisma.PuzzleAttemptOmit
   testimonial?: Prisma.TestimonialOmit
   session?: Prisma.SessionOmit
   account?: Prisma.AccountOmit

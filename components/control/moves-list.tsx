@@ -7,6 +7,12 @@ import type { GameState } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useViewedPosition, useViewStore } from "@/hooks/ use-view";
 
+const getOffset = (start: number, end: number, min: number, max: number) => {
+  if (start < min) return start - min;
+  if (end > max) return end - max;
+  return 0;
+};
+
 export default function MovesList() {
   const { boardState } = useBoardContext() as { boardState: GameState };
   const { movesList } = boardState;
@@ -15,9 +21,16 @@ export default function MovesList() {
   const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
-    listRef.current?.querySelector('[aria-current="step"]')?.scrollIntoView({
-      block: "nearest",
-      inline: "nearest",
+    const list = listRef.current;
+    const move = list?.querySelector('[aria-current="step"]');
+    if (!list || !move) return;
+
+    const outer = list.getBoundingClientRect();
+    const inner = move.getBoundingClientRect();
+
+    list.scrollBy({
+      left: getOffset(inner.left, inner.right, outer.left, outer.right),
+      top: getOffset(inner.top, inner.bottom, outer.top, outer.bottom),
       behavior: "smooth",
     });
   }, [ply]);

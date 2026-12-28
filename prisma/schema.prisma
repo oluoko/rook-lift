@@ -39,6 +39,7 @@ model User {
     testimonial Testimonial?
 
     games Game[]
+    puzzleAttempts PuzzleAttempt[]
 
     sessions Session[]
     accounts Account[]
@@ -61,6 +62,34 @@ model Game {
 
   @@index([userId, createdAt])
   @@map("games")
+}
+
+model Puzzle {
+  id     String   @id
+  fen    String
+  moves  String
+  rating Int
+  themes String[]
+
+  attempts PuzzleAttempt[]
+
+  @@index([rating])
+  @@index([themes], type: Gin)
+  @@map("puzzles")
+}
+
+model PuzzleAttempt {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  solved    Boolean
+
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  puzzleId String
+  puzzle   Puzzle @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, puzzleId])
+  @@map("puzzle_attempts")
 }
 
 model Testimonial {

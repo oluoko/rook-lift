@@ -26,12 +26,12 @@ const GAMES: SidebarItem = {
   href: "/games",
   icon: History,
 };
-// const PUZZLES: SidebarItem = {
-//   id: "puzzles",
-//   label: "Puzzles",
-//   href: "/puzzles",
-//   icon: Puzzle,
-// };
+const PUZZLES: SidebarItem = {
+  id: "puzzles",
+  label: "Puzzles",
+  href: "/puzzles",
+  icon: Puzzle,
+};
 const PROFILE: SidebarItem = {
   id: "profile",
   label: "Profile",
@@ -44,12 +44,12 @@ const RATE_US: SidebarItem = {
   href: "/rate-us",
   icon: Star,
 };
-const FAQS: SidebarItem = {
-  id: "faqs",
-  label: "FAQs",
-  href: "/faqs",
-  icon: CircleHelp,
-};
+// const FAQS: SidebarItem = {
+//   id: "faqs",
+//   label: "FAQs",
+//   href: "/faqs",
+//   icon: CircleHelp,
+// };
 const CONTACT: SidebarItem = {
   id: "contact",
   label: "Contact",
@@ -84,7 +84,7 @@ export function AppSidebar({ children }: { children: ReactNode }) {
 
   const items: SidebarItem[] = [
     HOME,
-    // PUZZLES,
+    PUZZLES,
     ...(session ? [GAMES, RATE_US] : []),
     // FAQS,
     CONTACT,

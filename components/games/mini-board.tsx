@@ -5,15 +5,19 @@ import { cn } from "@/lib/utils";
 export default function MiniBoard({
   board,
   className,
+  flipped = false,
 }: {
   board: ReturnType<Chess["board"]>;
   className?: string;
+  flipped?: boolean;
 }) {
+  const cells = flipped ? board.flat().reverse() : board.flat();
+
   return (
     <div
       className={cn("grid aspect-square grid-cols-8 grid-rows-8", className)}
     >
-      {board.flat().map((cell, i) => (
+      {cells.map((cell, i) => (
         <div
           key={i}
           style={{
