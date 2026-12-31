@@ -13,7 +13,7 @@ export const roles = {
     posts: ["create", "read", "update:own", "delete:own"],
   }),
   ADMIN: ac.newRole({
-    ...adminAc.statements,
+    user: ["list", "get"],
     posts: ["create", "read", "update", "delete", "update:own", "delete:own"],
   }),
   SUPERADMIN: ac.newRole({
